@@ -2,131 +2,131 @@
 <P2PNetwork:P2PNetwork xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:P2PNetwork="http://palladiosimulator.org/BlockchainSystemComponentModel/P2PNetwork/1.0" id="_AJ8N4H4HEfCZr6you-1K9Q">
   <Topology xsi:type="P2PNetwork:ConnectedSubgraphsNetworkTopology" id="_A_adUX4HEfCZr6you-1K9Q">
     <Subgraphs id="_BjCu0H4HEfCZr6you-1K9Q" Connectivity="6">
-      <NodeTemplates id="_488df8ceab2a41f78bb2069b446f70c6" NumberOfNodeOccurences="1">
-        <Allocation href="Net.nodeallocation#_b1d0f29e10b94d269b5f0b4ea75632f6"/>
+      <NodeTemplates id="_37b23286cdd242dba8c6e627d5ad0f0b" NumberOfNodeOccurences="1">
+        <Allocation href="Net.nodeallocation#_277d085504bd459280adf5267393158f"/>
       </NodeTemplates>
-      <NodeTemplates id="_99c0efcb2ec1485f838b1915fafe04c4" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_a09ba049d558444782510e3c35834016"/>
+      <NodeTemplates id="_6b5195980b714accb04f67c56d0026e3" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_84bd7e42eb9342edacc342c669992953"/>
       </NodeTemplates>
-      <NodeTemplates id="_3315e46fd214437aa69811bf64b23a7a" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_b73785bd053f47c180c9fd579e15d86c"/>
+      <NodeTemplates id="_2091c677b0f842ec89c2f52f18715674" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_ca88f49bc7f94b9abd58699150a00351"/>
       </NodeTemplates>
-      <NodeTemplates id="_e08a40a0ff8542df840e0f20626f583d" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_96f63ac6cbc4466d85cea91c2a4dcd2a"/>
+      <NodeTemplates id="_e7f4c85d510a4830b1f4186ddb976aea" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_dd3dbdb698d141f9b6032cc59d35c608"/>
       </NodeTemplates>
-      <NodeTemplates id="_4f4a6f72754f4d1ba665a3ae7dd5093e" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_13d97b6126284da18559dc2d939facd4"/>
+      <NodeTemplates id="_3dad573534be45fc829ab6b2d156ac64" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_9ce7411f31f14d1a9be18ab839501626"/>
       </NodeTemplates>
-      <NodeTemplates id="_a5cc7e18211c41af8d6f258deaab18dd" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_d707bdb07ae04eabb2841f3945861ed1"/>
+      <NodeTemplates id="_b114efe160c5444390671f0f6bc5cd18" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_67eb5e398ec4469daf7b55ee9515eb4c"/>
       </NodeTemplates>
-      <NodeTemplates id="_4d66ffd9bc3e404686f879cff72c67b2" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_6a34620df6b74eb9be1cf7c50909d48b"/>
+      <NodeTemplates id="_3f2b8827ace240a9afd0b0b6755f708d" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_d4b15016c1fc40f0881d789ef8358d03"/>
       </NodeTemplates>
-      <NodeTemplates id="_2a1520ae8abd4f85acb57d9fed7eb70d" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_a9cf677b37754f5986bddcb89c469bcb"/>
+      <NodeTemplates id="_ceff73f95b05475f84dc48e8022436f2" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_e444aa5fe36e49d6b64957b803a78370"/>
       </NodeTemplates>
-      <NodeTemplates id="_e58e9b4772eb4ff594c0f1e5237b3881" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_2ee1433506ef4fdba4cb4f3a597a0ad9"/>
+      <NodeTemplates id="_b4ef50de7b674e71855c9f859053c5d0" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_62c7e4342a974c819b5e2b0383b999b1"/>
       </NodeTemplates>
-      <NodeTemplates id="_01b831a1d2754cda9204af3d73c5c95b" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_460613bd5ceb48cbb468f035f2f2e4e8"/>
+      <NodeTemplates id="_671d2ecac0d5416e944b94b9d50fbb17" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_99c072958b6040b78ebf3793eda76b58"/>
       </NodeTemplates>
-      <NodeTemplates id="_8c0230efd8a14e75a7c6709515d4b4e4" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_1fd16ca2dd4249b0842bc8ca1fef35f2"/>
+      <NodeTemplates id="_7d86cb8524cc4910bfed47b0607aea97" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_5122c3193f544d05b2361a1aebe751e1"/>
       </NodeTemplates>
-      <NodeTemplates id="_1dcba9b50211480b81a04a8f9acc6e9a" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_44e21f3ad3de474a9748a5f90f43e8e2"/>
+      <NodeTemplates id="_c8dcaaab01c74190b5f4772107c01be4" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_cefa4a751235418482a6c0a05bdf7468"/>
       </NodeTemplates>
-      <NodeTemplates id="_7c86f7c62c024f9abc27106330caa422" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_615e6a3ab9ed41fdaeab3d696988c3ec"/>
+      <NodeTemplates id="_018b62caf8d14cada9bdea218d711c28" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_70b12d80049547f5aaab33a1987dd9d2"/>
       </NodeTemplates>
-      <NodeTemplates id="_b153f4db6bf1406cafc9d5959cf19dce" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_bf5eede50a5e41e4b3b7c67085b0a7cd"/>
+      <NodeTemplates id="_fb06999a691141a39cc13e54f4f9f1fc" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_ff25c83c87d04c8aa7e9842f13ac6446"/>
       </NodeTemplates>
-      <NodeTemplates id="_ad1b1cd465874455ae1051fccba652b2" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_cf42a496e2184a0db8695539c29f0f53"/>
+      <NodeTemplates id="_9fda70daea774b35969b3cf16da5c30b" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_73eaeac9839441f4ad27c4233c2af2ad"/>
       </NodeTemplates>
-      <NodeTemplates id="_ae55e255e68c4abfbb96ca5d5fd0c8c5" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_6a7d659988cd4acba6c4bdb26b26840f"/>
+      <NodeTemplates id="_c666f989bf3c4093b78aceb858d542db" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_a85e88e04d2f48d29b55268a942d9d77"/>
       </NodeTemplates>
-      <NodeTemplates id="_5ff17655baa0483ca3b4b8a3297e8b44" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_2fd33cbd3d7a4d878483f36cce3d686f"/>
+      <NodeTemplates id="_5c2661fd45204bc08ed1ac8c2cf08db1" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_e9b9d37e1b70431fb4602f9050d78125"/>
       </NodeTemplates>
-      <NodeTemplates id="_985742dcbd8542c8a74509676d7b65c5" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_d31764a4a1ff4931945dea183d01300b"/>
+      <NodeTemplates id="_11f8847a36414707b27b066570911eff" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_aac370f389dc4a649fc44d54b09bac75"/>
       </NodeTemplates>
-      <NodeTemplates id="_9f6a200e296d4cefaacfa89bb8c2f0e3" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_9619df0b17e94cd8a2dd8a4387bd569c"/>
+      <NodeTemplates id="_cab0f7ce53d44c3a91bcd7f4b05c2718" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_c03d44b9e02b4f20a6a8cda7f9f93e1e"/>
       </NodeTemplates>
-      <NodeTemplates id="_c1265bea8049431b84dbed05f3064c49" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_206a5a689f8344b1b4e6ae02c57e620f"/>
+      <NodeTemplates id="_029ec1547cb54c728e3732ff11b24285" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_73bd83b94fb746659917ba42b62b7351"/>
       </NodeTemplates>
-      <NodeTemplates id="_752995e645b74c63bebf7d0b57de4971" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_0fba46e9db604986a586c1e38128c506"/>
+      <NodeTemplates id="_1943d45325ea4868a35d611ad862991e" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_f921c28998e14bc0a52fb0cf669620e9"/>
       </NodeTemplates>
-      <NodeTemplates id="_e87948ea70414af7b67ebc43dd206599" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_901b5870948c49c29a9a832d3c33ebc1"/>
+      <NodeTemplates id="_e8bd9da753564e58aefd3191b4085241" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_eefaee9d8de248e7bb7ed8178ab4e38f"/>
       </NodeTemplates>
-      <NodeTemplates id="_b0db4213f3554ead996cfa5f10652ac4" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_b079a076d4194720b7d3d26fad389344"/>
+      <NodeTemplates id="_71d5a59219244afda194378ab72e4c1e" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_ea2b966e13ce430fac0135d86e69defe"/>
       </NodeTemplates>
-      <NodeTemplates id="_b990fa781dc4443186f0768f87870afb" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_f082e940f29143a6af1fee36ffd493ce"/>
+      <NodeTemplates id="_3f898627ece84ac6ac9bd14ad9bfb5d4" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_295b6140842d435388f2ea3135b9fd27"/>
       </NodeTemplates>
-      <NodeTemplates id="_7142ef6341b04f9c957d6f2529239397" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_d2af1a934e284a17a7d142b9dd9fdd92"/>
+      <NodeTemplates id="_610d28f2ab6340be8e500cfacdfc0bf9" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_8a82ec0a129a40f592dc9ef2eb42a3b1"/>
       </NodeTemplates>
-      <NodeTemplates id="_6a17b1e308514e39986a229bf597bde2" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_56af0e2408f34b35acb33671443e2af9"/>
+      <NodeTemplates id="_0b91e6e60baf4c809716c7e0f9658771" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_d1009b2b21a343548ef30990a55543bc"/>
       </NodeTemplates>
-      <NodeTemplates id="_5646d6da9fe943bc8e49ddf8b11f75a3" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_fdb5fd164c384060b5c9cf9d8cbf666b"/>
+      <NodeTemplates id="_c95b30052f1f427196dbcdf42a29d9cb" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_9592dd54a41c467596386c9cf97c6ea6"/>
       </NodeTemplates>
-      <NodeTemplates id="_6c7119967ac6418ba85950b5e5a264e8" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_c7026c453d5f441aaf41985983508507"/>
+      <NodeTemplates id="_a5f39de382a94657b57cee19f1582e8a" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_e5d476f409f3438f960b7116d8d0ed19"/>
       </NodeTemplates>
-      <NodeTemplates id="_df1c03706b2944a282ca1abfade11365" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_7561731f68c1490e9b57f74dbdd4703c"/>
+      <NodeTemplates id="_75471e827e924273ab316533cb87fbb0" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_9c14c0d34da04e71a890f8ee993a44d9"/>
       </NodeTemplates>
-      <NodeTemplates id="_6caa5f6abec34a3998b3b194f841b04e" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_8e6a40e4fe104cc5b95fa9762281c93a"/>
+      <NodeTemplates id="_d06f7a3cc8434c59b39ee2e2759d5085" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_fa789dbf27224650abdea2c8daf7646f"/>
       </NodeTemplates>
-      <NodeTemplates id="_57b199db443341399cd8670a1dcd2f1a" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_fe6cca2a3d7e4535827be80bb55b254c"/>
+      <NodeTemplates id="_037edb06805e448a87554621f382c148" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_e8e4be85299849fc9f0409cc808b6602"/>
       </NodeTemplates>
-      <NodeTemplates id="_4ccfaa652fda4401bbf5aa416955f246" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_f4461d07e2db4a86868a411cddd7dff5"/>
+      <NodeTemplates id="_658a8261e08441ea88d03346381b71b9" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_55a4ca4bbdb64e2ca93a62a420dbfff6"/>
       </NodeTemplates>
-      <NodeTemplates id="_7186c3c1cac54762a748bab396551851" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_dad06e0e103d4b5ebd4ec6de67d25c81"/>
+      <NodeTemplates id="_33237b16438e4b36b96209bc9f2d2f8f" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_6d319eb754cb40d7b7bc537c11ce0ca1"/>
       </NodeTemplates>
-      <NodeTemplates id="_9bd8c3d8740e4c0b860f1407f24e9994" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_c59333523716473b90581c51d581ca75"/>
+      <NodeTemplates id="_6b7e7208591d4abf8817ab14a0845c8d" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_c17b34d07b9c4f7d8198166ec2d01f94"/>
       </NodeTemplates>
-      <NodeTemplates id="_88380c0486c8483fbf9a1b7a27401759" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_e41d1ce5ce0e4bf3a5003576bc4e18fd"/>
+      <NodeTemplates id="_d7a69a89de654a8884fe21101819420b" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_8dad1aca851d4d51b4a4fbc85cf5c713"/>
       </NodeTemplates>
-      <NodeTemplates id="_9476d5e90de243afbda73074d7bc6187" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_052ebacf21cc4a2ea2fe66e85929d204"/>
+      <NodeTemplates id="_ceeddd6aeeba4624a515c817d1039650" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_67b5d5a97744486badc59be3ac4918d0"/>
       </NodeTemplates>
-      <NodeTemplates id="_58b010eaab09433db659fa390f3ed6a3" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_20dc940a0a354c38a8efa180ad69c6da"/>
+      <NodeTemplates id="_13b3463f76b84c2d91cb57de0272a227" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_580e06a1c3ca47da8b4c910cabc27ca7"/>
       </NodeTemplates>
-      <NodeTemplates id="_de04102e9c1a44fda767e08246682838" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_d8ffbae29c494376bf9444f652f3978e"/>
+      <NodeTemplates id="_5e9ca16a0d8643fe83d0f00ee5d09dda" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_0028b28682fd48308dd7aae8ed718d6d"/>
       </NodeTemplates>
-      <NodeTemplates id="_634295f52a2a4ef48054767117f4691f" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_bbd6d21792784b87b4190a4c7c32aaaf"/>
+      <NodeTemplates id="_e47110f6b576479286a812d6928728dc" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_e72fc03d47d446c68f9721306ae9e7ae"/>
       </NodeTemplates>
-      <NodeTemplates id="_e3d19369fa3646ff8f76a1966cfa6cc3" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_da543039c359458daa1826a54d26fe9c"/>
+      <NodeTemplates id="_f85a2a84c8b74b958a679e8e8a37370a" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_960a2aab90c44009918333c71b3cfbcd"/>
       </NodeTemplates>
-      <NodeTemplates id="_a62a0e906a4c426dab1e9e3cecdb096a" NumberOfNodeOccurences="4">
-        <Allocation href="Net.nodeallocation#_484d77c2050e4773b0689f0a836af7b7"/>
+      <NodeTemplates id="_9f0648e337b8454ca313032f51111539" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_001021eda5e44d5ea4b7fe6c3b4497c0"/>
       </NodeTemplates>
-      <NodeTemplates id="_eb0e1fa7efca4d2f82e03d0fb5ebeaf1" NumberOfNodeOccurences="1">
-        <Allocation href="Net.nodeallocation#_563d6046b4984592bcdb7a3b8ff21e61"/>
+      <NodeTemplates id="_867fe29a4ae54f1f8f57f733b1e8b90b" NumberOfNodeOccurences="1">
+        <Allocation href="Net.nodeallocation#_1c04091d302e48e1bc79ec686e0298e6"/>
       </NodeTemplates>
       <LinkAllocation href="Net.linkallocation#_5f3dcd0d8feb4fa48360b2a3625d5665"/>
     </Subgraphs>

@@ -1,529 +1,529 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <nodeallocation:NodeAllocationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:blockchainsystemComponentRepository="http://palladiosimulator.org/BlockchainSystemComponentModel/BlockchainSystemComponentRepository/1.0" xmlns:nodeallocation="http://palladiosimulator.org/BlockchainSystemComponentModel/NodeAllocation/1.0" id="_a598247888784b02861485add5116673">
-  <NodeAllocations id="_2fa40f83e505459a983e90ea46529fdc">
-    <AllocationContexts id="_70069a363c0347128b40f26e169102bf" AssemblyContext="_ea79db5e01a04f109cebe93dc975d9f6" ResourceContainer="_b05b49b43a3c427f9faedb61b80d3209"/>
-    <AllocationContexts id="_ffd285128d7f4284a748d8018c6dd551" AssemblyContext="_2c55b1c0d5744632bb7e45e2944e25ba" ResourceContainer="_b05b49b43a3c427f9faedb61b80d3209"/>
-    <NodeAllocationEnvironment id="_2fc444f2e0a746929c8167a07b3f071c">
-      <ResourceContainers id="_b05b49b43a3c427f9faedb61b80d3209" ResourcePower="200.0"/>
+  <NodeAllocations id="_367cc30b2b614abbb37030ab473630f0">
+    <AllocationContexts id="_b72fdb90dc8b45b7b71eff4cb24db32a" AssemblyContext="_dfb8278e7d7549dfa0bf5cfb40246cb3" ResourceContainer="_757ae35e87314c0f857662b5e1d5748a"/>
+    <AllocationContexts id="_6481b5fc05aa42f7b6cb6afeb6437778" AssemblyContext="_b2a32d8aa58a45abbfc3fda21b75a0b7" ResourceContainer="_757ae35e87314c0f857662b5e1d5748a"/>
+    <NodeAllocationEnvironment id="_9714ff5929744cc7825a00eb6bba6a23">
+      <ResourceContainers id="_757ae35e87314c0f857662b5e1d5748a" ResourcePower="200.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_93556ad3b1964c4d90a54a26abe98b6c" MiningProcessAssembly="_2c55b1c0d5744632bb7e45e2944e25ba" BlockValidatorAssembly="_ea79db5e01a04f109cebe93dc975d9f6">
-      <AssemblyContexts id="_ea79db5e01a04f109cebe93dc975d9f6">
+    <NodeSystem id="_a07958b2209a467083491d2aa6bc9745" MiningProcessAssembly="_b2a32d8aa58a45abbfc3fda21b75a0b7" BlockValidatorAssembly="_dfb8278e7d7549dfa0bf5cfb40246cb3">
+      <AssemblyContexts id="_dfb8278e7d7549dfa0bf5cfb40246cb3">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_2c55b1c0d5744632bb7e45e2944e25ba">
+      <AssemblyContexts id="_b2a32d8aa58a45abbfc3fda21b75a0b7">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_d00655bd0ea34f1c808428c9cf8860a6"/>
+      <Behavior id="_d642430227804537acf873c3b90fc6d3"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_08d8ffe9043a420088befc0a9b790bf3">
-    <AllocationContexts id="_b4943dc635f7453fbfad06f7adecd5c0" AssemblyContext="_5776dc6296e34eb68c27177a7201d84d" ResourceContainer="_937222c18f994080a158ba33df3ead98"/>
-    <AllocationContexts id="_ff2644d0832148bebb4466303119f677" AssemblyContext="_11e846ad0b8d4e4aa1e22f83f1697770" ResourceContainer="_937222c18f994080a158ba33df3ead98"/>
-    <NodeAllocationEnvironment id="_b0025cae80b0415eae191783746e94ed">
-      <ResourceContainers id="_937222c18f994080a158ba33df3ead98" ResourcePower="150.0"/>
+  <NodeAllocations id="_f3fa338597de455481203b413e226ab7">
+    <AllocationContexts id="_fe6626ada266421b8bc8acdb030bc6fd" AssemblyContext="_1913ac8d73b1421eb4510d8e747e39e3" ResourceContainer="_acf5b48a3477466ea6eaa398242d0dc6"/>
+    <AllocationContexts id="_0a03c29972b84f159dd9b7f77ad3dca8" AssemblyContext="_1d98f52b0f284e389c8dcff42a077330" ResourceContainer="_acf5b48a3477466ea6eaa398242d0dc6"/>
+    <NodeAllocationEnvironment id="_869f54e7b07b47158b3c58610d15eecc">
+      <ResourceContainers id="_acf5b48a3477466ea6eaa398242d0dc6" ResourcePower="150.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_748cd75070b44418b8f20a32910bc28c" MiningProcessAssembly="_11e846ad0b8d4e4aa1e22f83f1697770" BlockValidatorAssembly="_5776dc6296e34eb68c27177a7201d84d">
-      <AssemblyContexts id="_5776dc6296e34eb68c27177a7201d84d">
+    <NodeSystem id="_334d45d8a1994324bb373424c190523e" MiningProcessAssembly="_1d98f52b0f284e389c8dcff42a077330" BlockValidatorAssembly="_1913ac8d73b1421eb4510d8e747e39e3">
+      <AssemblyContexts id="_1913ac8d73b1421eb4510d8e747e39e3">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_11e846ad0b8d4e4aa1e22f83f1697770">
+      <AssemblyContexts id="_1d98f52b0f284e389c8dcff42a077330">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_9d54595498cd41a28469fc2e824be400"/>
+      <Behavior id="_d0e23f12ed764c6ea6c21c97434285da"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_5ba497da36644225805a4b9fa75379ae">
-    <AllocationContexts id="_1eb0180b14094e0cbe44dc7b7d216f64" AssemblyContext="_bebd6f47467841c9b009f61890654de2" ResourceContainer="_7360e60ef28949ac8ca18fdf2d1e0a2f"/>
-    <AllocationContexts id="_543215b386eb406797c95d24ea8741b4" AssemblyContext="_018e52c5ff1a468bbc197ecf29f677e5" ResourceContainer="_7360e60ef28949ac8ca18fdf2d1e0a2f"/>
-    <NodeAllocationEnvironment id="_62786e2fa61542a9837b7d95eb6fbd93">
-      <ResourceContainers id="_7360e60ef28949ac8ca18fdf2d1e0a2f" ResourcePower="80.0"/>
+  <NodeAllocations id="_7267a48dd29d487a9ecbe82473209a59">
+    <AllocationContexts id="_441f3f5118ed4dd390f88d45a9003559" AssemblyContext="_9c99e86a79a14fde86e8630de87d7645" ResourceContainer="_dea5c9bddd604c12b94e10989e7543ae"/>
+    <AllocationContexts id="_5832483d695748d68afc146433f0d729" AssemblyContext="_498c2fa768034aa49e84c5ed25de8775" ResourceContainer="_dea5c9bddd604c12b94e10989e7543ae"/>
+    <NodeAllocationEnvironment id="_d5e2b93e877a40948256d000263afbe1">
+      <ResourceContainers id="_dea5c9bddd604c12b94e10989e7543ae" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_295605f91af941cc81e980b1df3caca9" MiningProcessAssembly="_018e52c5ff1a468bbc197ecf29f677e5" BlockValidatorAssembly="_bebd6f47467841c9b009f61890654de2">
-      <AssemblyContexts id="_bebd6f47467841c9b009f61890654de2">
+    <NodeSystem id="_d26075ca6e0540fb818d40d9bb5b60ee" MiningProcessAssembly="_498c2fa768034aa49e84c5ed25de8775" BlockValidatorAssembly="_9c99e86a79a14fde86e8630de87d7645">
+      <AssemblyContexts id="_9c99e86a79a14fde86e8630de87d7645">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_018e52c5ff1a468bbc197ecf29f677e5">
+      <AssemblyContexts id="_498c2fa768034aa49e84c5ed25de8775">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_0c0e6758d2b94cad85b44a0875a43186"/>
+      <Behavior id="_66c88fd0c7864fdfa682c42a136a885a"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_a2316c572d764679b7d9b72fce2c4fd6">
-    <AllocationContexts id="_12e34e8223bc4142b8f7dca850d2cdd0" AssemblyContext="_b67244dc4d42473c90f047ff716d0306" ResourceContainer="_d5602d7b67c642e28e10adf182268f6e"/>
-    <AllocationContexts id="_3672fb4ffe8c48ca8d4e32ccd6b2e47c" AssemblyContext="_7d906d66f00c4a62969c8aae8a43c675" ResourceContainer="_d5602d7b67c642e28e10adf182268f6e"/>
-    <NodeAllocationEnvironment id="_cccabaae214947cfb607a60993088a20">
-      <ResourceContainers id="_d5602d7b67c642e28e10adf182268f6e" ResourcePower="130.0"/>
+  <NodeAllocations id="_c97d69410ad4447aac062ab72cfc2e1b">
+    <AllocationContexts id="_116a859d501b4dd59349477c7a2a60ff" AssemblyContext="_1c79e7e28ad94f12a09ed2d00cb0636b" ResourceContainer="_79e75dd9e8b54bba9f1cfe2d4d0c74bc"/>
+    <AllocationContexts id="_9eef585824734e599f1c5469a03d4698" AssemblyContext="_be05aad7381a4789b380764dec8a8dcc" ResourceContainer="_79e75dd9e8b54bba9f1cfe2d4d0c74bc"/>
+    <NodeAllocationEnvironment id="_c1029e28ce764d65a947c78aada59b1b">
+      <ResourceContainers id="_79e75dd9e8b54bba9f1cfe2d4d0c74bc" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_26908422222142838263dd9b62bd52d0" MiningProcessAssembly="_7d906d66f00c4a62969c8aae8a43c675" BlockValidatorAssembly="_b67244dc4d42473c90f047ff716d0306">
-      <AssemblyContexts id="_b67244dc4d42473c90f047ff716d0306">
+    <NodeSystem id="_fb702e59620d4a98b8ba751c36484cd3" MiningProcessAssembly="_be05aad7381a4789b380764dec8a8dcc" BlockValidatorAssembly="_1c79e7e28ad94f12a09ed2d00cb0636b">
+      <AssemblyContexts id="_1c79e7e28ad94f12a09ed2d00cb0636b">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_7d906d66f00c4a62969c8aae8a43c675">
+      <AssemblyContexts id="_be05aad7381a4789b380764dec8a8dcc">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_1f155977ad664f62826710d4fae76c7f"/>
+      <Behavior id="_e7d388f943f4493f82d7aeff7a43d29a"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_be3080987918404c983021974e32cd4a">
-    <AllocationContexts id="_d8165ebe82f84a25920dc72c208cfab5" AssemblyContext="_80527d82133e491fa8d6a700b9777c69" ResourceContainer="_937ff5a92ef949439063eebeda715597"/>
-    <AllocationContexts id="_09e4edbbad6b4ab999a97b6f29606ed7" AssemblyContext="_f667816f3680482487960bcd2003c823" ResourceContainer="_937ff5a92ef949439063eebeda715597"/>
-    <NodeAllocationEnvironment id="_9122835bec1746efb762b8c845bccae2">
-      <ResourceContainers id="_937ff5a92ef949439063eebeda715597" ResourcePower="130.0"/>
+  <NodeAllocations id="_3007ab1478b64df89e7210f2761a1e16">
+    <AllocationContexts id="_0b00538b43f64c91b91c475568837b48" AssemblyContext="_b466d6bf91644911b8e45bb8b0c124bb" ResourceContainer="_8ee7880104a0492b8996b78722e93b30"/>
+    <AllocationContexts id="_c0fcbb7f72aa4362913a2196d1ce0012" AssemblyContext="_069ff62e79a94d669a79fd940646561b" ResourceContainer="_8ee7880104a0492b8996b78722e93b30"/>
+    <NodeAllocationEnvironment id="_ea86e08e190b41c3a355f2645433036c">
+      <ResourceContainers id="_8ee7880104a0492b8996b78722e93b30" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_d7c1903376b2415584001eb8f968a308" MiningProcessAssembly="_f667816f3680482487960bcd2003c823" BlockValidatorAssembly="_80527d82133e491fa8d6a700b9777c69">
-      <AssemblyContexts id="_80527d82133e491fa8d6a700b9777c69">
+    <NodeSystem id="_a93123e351414d48a84f6b6aad997527" MiningProcessAssembly="_069ff62e79a94d669a79fd940646561b" BlockValidatorAssembly="_b466d6bf91644911b8e45bb8b0c124bb">
+      <AssemblyContexts id="_b466d6bf91644911b8e45bb8b0c124bb">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_f667816f3680482487960bcd2003c823">
+      <AssemblyContexts id="_069ff62e79a94d669a79fd940646561b">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_66435d66628a42f9b3ee80217e7e9c33"/>
+      <Behavior id="_63ccb45622f74d53a1877fc62677d942"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_09e311615f4947248d7208fe20beca77">
-    <AllocationContexts id="_abd1ac14339a45dcb809077a4ff32a6c" AssemblyContext="_2048bd2fb07142b6a52fdc98e8926d51" ResourceContainer="_688eec0538e04f40b8591132316cee34"/>
-    <AllocationContexts id="_ce6f58fa90ce46d2a6594e2b0bb44c03" AssemblyContext="_ecb64efccf3e459a895fb57252da269e" ResourceContainer="_688eec0538e04f40b8591132316cee34"/>
-    <NodeAllocationEnvironment id="_0b8930d9d2eb4c39804f9d5cc1b0c013">
-      <ResourceContainers id="_688eec0538e04f40b8591132316cee34" ResourcePower="160.0"/>
+  <NodeAllocations id="_c1bbfc514237445eb01ecaa77c11e0eb">
+    <AllocationContexts id="_f7de28457c8840c181880e90a8b9441a" AssemblyContext="_5d9db74310dc4d18888de22bd0e52f46" ResourceContainer="_416e2b1c3fca47adae2a15e71743e071"/>
+    <AllocationContexts id="_06b4f02ccb794d06bbc362531ab0d63f" AssemblyContext="_1cf2539c2682435cae19eb66a5e49a93" ResourceContainer="_416e2b1c3fca47adae2a15e71743e071"/>
+    <NodeAllocationEnvironment id="_710e517f921d431c83200bd0863f426b">
+      <ResourceContainers id="_416e2b1c3fca47adae2a15e71743e071" ResourcePower="160.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_879ac2d1ec9c4cf489e43614ec48c3fb" MiningProcessAssembly="_ecb64efccf3e459a895fb57252da269e" BlockValidatorAssembly="_2048bd2fb07142b6a52fdc98e8926d51">
-      <AssemblyContexts id="_2048bd2fb07142b6a52fdc98e8926d51">
+    <NodeSystem id="_46097dec724c445880dbda8e557efc73" MiningProcessAssembly="_1cf2539c2682435cae19eb66a5e49a93" BlockValidatorAssembly="_5d9db74310dc4d18888de22bd0e52f46">
+      <AssemblyContexts id="_5d9db74310dc4d18888de22bd0e52f46">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_ecb64efccf3e459a895fb57252da269e">
+      <AssemblyContexts id="_1cf2539c2682435cae19eb66a5e49a93">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_f2bd14f57a8e477e80c7af8ca7efa707"/>
+      <Behavior id="_b1410402e7b1431b95e3d33e44d0e46a"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_7fd976a76bf84b3cb8ddb46e03f44ec6">
-    <AllocationContexts id="_b71175c458a04565927aafae737dde01" AssemblyContext="_78ac011d99b049069fabad4eec76b21b" ResourceContainer="_d219bf870a9f460e8217a0afb52b6c5d"/>
-    <AllocationContexts id="_0a2e4622d88e4faeaa3cdeea822d8729" AssemblyContext="_1e7a06b9a838453ba682d8b5c7fdc0cc" ResourceContainer="_d219bf870a9f460e8217a0afb52b6c5d"/>
-    <NodeAllocationEnvironment id="_eef7c10fedfa44638a4dc3a8f1445dc0">
-      <ResourceContainers id="_d219bf870a9f460e8217a0afb52b6c5d" ResourcePower="80.0"/>
+  <NodeAllocations id="_fd9b6cab3fc047c6a98b29fe487e24a9">
+    <AllocationContexts id="_9f312d34f74e409eac34b47499cb3162" AssemblyContext="_4a015e9c33314b3f822f5c37cdab2871" ResourceContainer="_ad44c76087b34a84b5a06dfcb67abd2c"/>
+    <AllocationContexts id="_5e442f14233a42aa80bd58fad24a5a67" AssemblyContext="_2af37085ed4e4edd90bb03f4d6cf3eee" ResourceContainer="_ad44c76087b34a84b5a06dfcb67abd2c"/>
+    <NodeAllocationEnvironment id="_c8656c25ff51458b8d9aa6ebd6a8ec37">
+      <ResourceContainers id="_ad44c76087b34a84b5a06dfcb67abd2c" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_52818da5a359438baf72818896f1c819" MiningProcessAssembly="_1e7a06b9a838453ba682d8b5c7fdc0cc" BlockValidatorAssembly="_78ac011d99b049069fabad4eec76b21b">
-      <AssemblyContexts id="_78ac011d99b049069fabad4eec76b21b">
+    <NodeSystem id="_8187949397564674b7de6ee9cf7ae2a6" MiningProcessAssembly="_2af37085ed4e4edd90bb03f4d6cf3eee" BlockValidatorAssembly="_4a015e9c33314b3f822f5c37cdab2871">
+      <AssemblyContexts id="_4a015e9c33314b3f822f5c37cdab2871">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_1e7a06b9a838453ba682d8b5c7fdc0cc">
+      <AssemblyContexts id="_2af37085ed4e4edd90bb03f4d6cf3eee">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_b74d8d828b0f408aa921b9c42ee066d0"/>
+      <Behavior id="_826d3b4fd4474473b237dec408cb2269"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_de5fd2e547754a44ae18ba44875213e4">
-    <AllocationContexts id="_37a814fa36844fac840c75fcf3dcc9b4" AssemblyContext="_5d9e36a3de08494a8219a9427198cfdf" ResourceContainer="_72fa9adef4b646a99591440b25289f27"/>
-    <AllocationContexts id="_26ba5a0550c9469c91474190d9173579" AssemblyContext="_442d4a216627422f92efab9cbbbbd8a7" ResourceContainer="_72fa9adef4b646a99591440b25289f27"/>
-    <NodeAllocationEnvironment id="_7537f37393124fa0b1dfede643db13e6">
-      <ResourceContainers id="_72fa9adef4b646a99591440b25289f27" ResourcePower="100.0"/>
+  <NodeAllocations id="_60c096a2ce624f269b460e4524caa283">
+    <AllocationContexts id="_f12bb7a3168049ea957a49860b449470" AssemblyContext="_22a1be2a15bb423c86f98e78ca1f911c" ResourceContainer="_2aac267cb0584e2f9788ccb0dcc24434"/>
+    <AllocationContexts id="_d86049533f4b451b9c9c0ee24815427b" AssemblyContext="_dfbcd965e1f6472ba9f52d15ffe1d7b7" ResourceContainer="_2aac267cb0584e2f9788ccb0dcc24434"/>
+    <NodeAllocationEnvironment id="_95c9aef79cc541de9eb0708b77e360c3">
+      <ResourceContainers id="_2aac267cb0584e2f9788ccb0dcc24434" ResourcePower="100.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_5a91b79dd59343aba5342d5c6a3209e9" MiningProcessAssembly="_442d4a216627422f92efab9cbbbbd8a7" BlockValidatorAssembly="_5d9e36a3de08494a8219a9427198cfdf">
-      <AssemblyContexts id="_5d9e36a3de08494a8219a9427198cfdf">
+    <NodeSystem id="_cd6a50e9b6034d89ab6d74af687781c7" MiningProcessAssembly="_dfbcd965e1f6472ba9f52d15ffe1d7b7" BlockValidatorAssembly="_22a1be2a15bb423c86f98e78ca1f911c">
+      <AssemblyContexts id="_22a1be2a15bb423c86f98e78ca1f911c">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_442d4a216627422f92efab9cbbbbd8a7">
+      <AssemblyContexts id="_dfbcd965e1f6472ba9f52d15ffe1d7b7">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_0e4b0b76f69544638110762c67c79675"/>
+      <Behavior id="_d1316c9fa20441ca9efde230de0b46ee"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_d74719be446341098f33d8f7cbdec92a">
-    <AllocationContexts id="_92ed95d20ff047aa8b68a9d72419430d" AssemblyContext="_29ce1461ba33452e9b43416395a41b2f" ResourceContainer="_d9c9ba56730b449a9777dbcb46909b47"/>
-    <AllocationContexts id="_859d79a0e61f44059672d98b85e09d3c" AssemblyContext="_11c41b50b15240bb86461ae70c9461ac" ResourceContainer="_d9c9ba56730b449a9777dbcb46909b47"/>
-    <NodeAllocationEnvironment id="_1f9d79d14f2c4fd988fe0c20c9378e01">
-      <ResourceContainers id="_d9c9ba56730b449a9777dbcb46909b47" ResourcePower="200.0"/>
+  <NodeAllocations id="_52a1fe6bd680415fa6470f3366342263">
+    <AllocationContexts id="_c46031e7666f4fcf88328d5a82efeb2e" AssemblyContext="_e18bb3bdf0b14c31ada0b0cfca35ca75" ResourceContainer="_c0651e267a44451380bced4c1bfbe4c8"/>
+    <AllocationContexts id="_87c8c090fd384b3cb279089f4bd5e738" AssemblyContext="_545d3b41732e468e989132ccf05e94bc" ResourceContainer="_c0651e267a44451380bced4c1bfbe4c8"/>
+    <NodeAllocationEnvironment id="_5dbcfc948f6f48a5a36cb5d6c68da7e4">
+      <ResourceContainers id="_c0651e267a44451380bced4c1bfbe4c8" ResourcePower="200.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_564b240a0ee54030b2f16e72c86ec0fb" MiningProcessAssembly="_11c41b50b15240bb86461ae70c9461ac" BlockValidatorAssembly="_29ce1461ba33452e9b43416395a41b2f">
-      <AssemblyContexts id="_29ce1461ba33452e9b43416395a41b2f">
+    <NodeSystem id="_f77e55c30a0e415399a69fbee31f4326" MiningProcessAssembly="_545d3b41732e468e989132ccf05e94bc" BlockValidatorAssembly="_e18bb3bdf0b14c31ada0b0cfca35ca75">
+      <AssemblyContexts id="_e18bb3bdf0b14c31ada0b0cfca35ca75">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_11c41b50b15240bb86461ae70c9461ac">
+      <AssemblyContexts id="_545d3b41732e468e989132ccf05e94bc">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_7f6a3ce837234df084d489c47f4a7655"/>
+      <Behavior id="_692d46651c5640b796b87266e92ffe3a"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_a06208f9e71944999b538f366a4cf069">
-    <AllocationContexts id="_5a0be12db9ff4a778168d3969dca846f" AssemblyContext="_f73ec0ed92dc4cbba70c3fc08f3b5f09" ResourceContainer="_847132c093cb44aabf071efb5ece0f5c"/>
-    <AllocationContexts id="_e106cf2f766e4d889d8796ee20ccad73" AssemblyContext="_dc1e26ad93ac48d6aee9a90971c0a662" ResourceContainer="_847132c093cb44aabf071efb5ece0f5c"/>
-    <NodeAllocationEnvironment id="_222f859f05844a77aca060115dfbec47">
-      <ResourceContainers id="_847132c093cb44aabf071efb5ece0f5c" ResourcePower="150.0"/>
+  <NodeAllocations id="_3c923254f0a346138a92fefd8586a649">
+    <AllocationContexts id="_c3e12be3b02b430ab00ca75619441ee1" AssemblyContext="_3aaeb9e689524b9b8bbfade65b4504bd" ResourceContainer="_9c06ff57380a46e6afbe43cd4417210b"/>
+    <AllocationContexts id="_e8d0e2f0305b43f196684402e7284f73" AssemblyContext="_d40aa8614d5544fcaa086aba3869480b" ResourceContainer="_9c06ff57380a46e6afbe43cd4417210b"/>
+    <NodeAllocationEnvironment id="_83d238ec74ab4c729c5ec5b8c4a601a6">
+      <ResourceContainers id="_9c06ff57380a46e6afbe43cd4417210b" ResourcePower="150.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_526fade0a73843adbe3348eb74225fc2" MiningProcessAssembly="_dc1e26ad93ac48d6aee9a90971c0a662" BlockValidatorAssembly="_f73ec0ed92dc4cbba70c3fc08f3b5f09">
-      <AssemblyContexts id="_f73ec0ed92dc4cbba70c3fc08f3b5f09">
+    <NodeSystem id="_7811ccf6e867485eb1d0ce6a218e3271" MiningProcessAssembly="_d40aa8614d5544fcaa086aba3869480b" BlockValidatorAssembly="_3aaeb9e689524b9b8bbfade65b4504bd">
+      <AssemblyContexts id="_3aaeb9e689524b9b8bbfade65b4504bd">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_dc1e26ad93ac48d6aee9a90971c0a662">
+      <AssemblyContexts id="_d40aa8614d5544fcaa086aba3869480b">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_1d9152034a0c43baaaee5ac4ecf5f418"/>
+      <Behavior id="_16d41b805039495f8e728dd7a4e76e05"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_b0bd5bc58a654d53ad8280f30621c3f4">
-    <AllocationContexts id="_45eba1b2ae26472196bb27d3cb3656dc" AssemblyContext="_8d003d5bdf5248e092530200db47d28d" ResourceContainer="_424d90d4a3034125bbf1c6efe280cef0"/>
-    <AllocationContexts id="_290c8a81112044819630e28e940268c1" AssemblyContext="_07152705cfc14611a9e3b1e145ba7d1f" ResourceContainer="_424d90d4a3034125bbf1c6efe280cef0"/>
-    <NodeAllocationEnvironment id="_5b64bc3b4e92476ea9740f67abfa2b82">
-      <ResourceContainers id="_424d90d4a3034125bbf1c6efe280cef0" ResourcePower="80.0"/>
+  <NodeAllocations id="_d8fa6c7485eb4143bd18a05112faacb7">
+    <AllocationContexts id="_e8216285fc3d4349b3f0eff478929eb8" AssemblyContext="_27b873dc5ce0488eaf421919e2092b95" ResourceContainer="_45faaa7e1a574598832bc34bca1c554a"/>
+    <AllocationContexts id="_64a415311d3a4d6eb8d211041a75a1a0" AssemblyContext="_a4a280848c3641a1a769439fbbf9662b" ResourceContainer="_45faaa7e1a574598832bc34bca1c554a"/>
+    <NodeAllocationEnvironment id="_1ac62cb6c82d4e7fac069fc225e3c52c">
+      <ResourceContainers id="_45faaa7e1a574598832bc34bca1c554a" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_de576734c78a4bc2a403166648dfc67c" MiningProcessAssembly="_07152705cfc14611a9e3b1e145ba7d1f" BlockValidatorAssembly="_8d003d5bdf5248e092530200db47d28d">
-      <AssemblyContexts id="_8d003d5bdf5248e092530200db47d28d">
+    <NodeSystem id="_3ca65118651d4d4ebfb26c94e18d641e" MiningProcessAssembly="_a4a280848c3641a1a769439fbbf9662b" BlockValidatorAssembly="_27b873dc5ce0488eaf421919e2092b95">
+      <AssemblyContexts id="_27b873dc5ce0488eaf421919e2092b95">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_07152705cfc14611a9e3b1e145ba7d1f">
+      <AssemblyContexts id="_a4a280848c3641a1a769439fbbf9662b">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_576b078ef8b642fda727bbe0b1586629"/>
+      <Behavior id="_66c489b61e5440c99c20a075f1a84657"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_1313b03d66514bc187cadf3c2fbf669c">
-    <AllocationContexts id="_4b443b933cf244748b023383233a45e4" AssemblyContext="_b342065f313b4bc2b48229e6f23f23d8" ResourceContainer="_cab6b60314c342429bdcb7a00d0a5643"/>
-    <AllocationContexts id="_8f4898e07b444ef991ea9bb2d3f05e72" AssemblyContext="_080172827b2d49ecb702f7164fb2e57a" ResourceContainer="_cab6b60314c342429bdcb7a00d0a5643"/>
-    <NodeAllocationEnvironment id="_af188bbb9e2f43948d7c9a27a75d2bbd">
-      <ResourceContainers id="_cab6b60314c342429bdcb7a00d0a5643" ResourcePower="130.0"/>
+  <NodeAllocations id="_8d4c8f2e1520408a96da4f28ace74658">
+    <AllocationContexts id="_4b97f19eacd244ed9caa427af0468346" AssemblyContext="_6d04938134c8492c852b909c3f37ec64" ResourceContainer="_ec763298e25a4a45aa50371d543d58c3"/>
+    <AllocationContexts id="_ae1efed06e1d4eba9724a3ab67ac4ceb" AssemblyContext="_9430e9c938e94442a4dc1b93b94a99ed" ResourceContainer="_ec763298e25a4a45aa50371d543d58c3"/>
+    <NodeAllocationEnvironment id="_3bed93e8898f45529affebefb73ff109">
+      <ResourceContainers id="_ec763298e25a4a45aa50371d543d58c3" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_3c76127e955148518df785b99302b6bb" MiningProcessAssembly="_080172827b2d49ecb702f7164fb2e57a" BlockValidatorAssembly="_b342065f313b4bc2b48229e6f23f23d8">
-      <AssemblyContexts id="_b342065f313b4bc2b48229e6f23f23d8">
+    <NodeSystem id="_021aff6e7b7f40a9871ebcb984db62fe" MiningProcessAssembly="_9430e9c938e94442a4dc1b93b94a99ed" BlockValidatorAssembly="_6d04938134c8492c852b909c3f37ec64">
+      <AssemblyContexts id="_6d04938134c8492c852b909c3f37ec64">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_080172827b2d49ecb702f7164fb2e57a">
+      <AssemblyContexts id="_9430e9c938e94442a4dc1b93b94a99ed">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_fe225834cf8e4e21a7fe18818038d230"/>
+      <Behavior id="_9c7a5a6cc25c4a6493c6076f9e5396a8"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_d1a87dbb6558498b8dcc46a631561bd4">
-    <AllocationContexts id="_c6f0a700fd00472582a2fd2f56b8bf1b" AssemblyContext="_9cbafa3dad044876ae8f1491d2ec6b3b" ResourceContainer="_220c9f091d6d4c3d9fc48ab347719bc7"/>
-    <AllocationContexts id="_e1a10fa9cba44984af087964f44fdcaf" AssemblyContext="_a916dc52c55044fdb17e8ecf412c0d36" ResourceContainer="_220c9f091d6d4c3d9fc48ab347719bc7"/>
-    <NodeAllocationEnvironment id="_dd8a7b4d248a4ed7af924270c2616007">
-      <ResourceContainers id="_220c9f091d6d4c3d9fc48ab347719bc7" ResourcePower="130.0"/>
+  <NodeAllocations id="_0bccad20ebc84e888e124752b6c06f3d">
+    <AllocationContexts id="_c0cdff8876da4aff9d4f1a4ede5e35d5" AssemblyContext="_83778170ea7c468787dda730b2daa44d" ResourceContainer="_3074e20b8f05448abbfe4ef0ac879c8d"/>
+    <AllocationContexts id="_8ce89c8eb58a4cb1ab5ea98ea7f47a09" AssemblyContext="_d0f6562361fb457aaab422797bbeaa27" ResourceContainer="_3074e20b8f05448abbfe4ef0ac879c8d"/>
+    <NodeAllocationEnvironment id="_9faeae1bdcd3420f87f1c4e004ab3777">
+      <ResourceContainers id="_3074e20b8f05448abbfe4ef0ac879c8d" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_eafc45c792bb49f8b509654c1ac9eb0c" MiningProcessAssembly="_a916dc52c55044fdb17e8ecf412c0d36" BlockValidatorAssembly="_9cbafa3dad044876ae8f1491d2ec6b3b">
-      <AssemblyContexts id="_9cbafa3dad044876ae8f1491d2ec6b3b">
+    <NodeSystem id="_bd8602630e5b4ee7bcfe97a8416c36a8" MiningProcessAssembly="_d0f6562361fb457aaab422797bbeaa27" BlockValidatorAssembly="_83778170ea7c468787dda730b2daa44d">
+      <AssemblyContexts id="_83778170ea7c468787dda730b2daa44d">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_a916dc52c55044fdb17e8ecf412c0d36">
+      <AssemblyContexts id="_d0f6562361fb457aaab422797bbeaa27">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_07fb36a15de04526848234751e351eb5"/>
+      <Behavior id="_bcf5638a2fec4330b5d59cb8ae57eaba"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_748c5cb3d20444d4b309957d03bac115">
-    <AllocationContexts id="_e832a9fcdaea44cfaf28a9e13daa2baf" AssemblyContext="_950eebffe4f7402ab4b285e1abba8e37" ResourceContainer="_ccddbc8b197740c8a8a602a6a47bf816"/>
-    <AllocationContexts id="_48a0799410744cad854e87a015e32136" AssemblyContext="_d79e7a4e885e4a6d8ceb554b13c16bbb" ResourceContainer="_ccddbc8b197740c8a8a602a6a47bf816"/>
-    <NodeAllocationEnvironment id="_dafbdff4ad1e475493f17b1214264616">
-      <ResourceContainers id="_ccddbc8b197740c8a8a602a6a47bf816" ResourcePower="160.0"/>
+  <NodeAllocations id="_4550f9c24eef44778167c52d485950a5">
+    <AllocationContexts id="_c24a44c97a354e9eb8641903d7c31797" AssemblyContext="_4c8983a4ae5b4110822adcc291646e52" ResourceContainer="_4b199d6be3a841ab9d38f62b2f8a55b1"/>
+    <AllocationContexts id="_eee540a926dc4793a0a57b6e43323079" AssemblyContext="_311b40d7643244f79c8f27b63949b568" ResourceContainer="_4b199d6be3a841ab9d38f62b2f8a55b1"/>
+    <NodeAllocationEnvironment id="_406dd37e6a3f477aaee096a33ddca709">
+      <ResourceContainers id="_4b199d6be3a841ab9d38f62b2f8a55b1" ResourcePower="160.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_4e1a1b2d271b4380aa33598f8f330053" MiningProcessAssembly="_d79e7a4e885e4a6d8ceb554b13c16bbb" BlockValidatorAssembly="_950eebffe4f7402ab4b285e1abba8e37">
-      <AssemblyContexts id="_950eebffe4f7402ab4b285e1abba8e37">
+    <NodeSystem id="_16a7b39fd074438f950e1671cf3ebf17" MiningProcessAssembly="_311b40d7643244f79c8f27b63949b568" BlockValidatorAssembly="_4c8983a4ae5b4110822adcc291646e52">
+      <AssemblyContexts id="_4c8983a4ae5b4110822adcc291646e52">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_d79e7a4e885e4a6d8ceb554b13c16bbb">
+      <AssemblyContexts id="_311b40d7643244f79c8f27b63949b568">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_07b9391f943e4abba40be418d4ed1f86"/>
+      <Behavior id="_5d6644c4b8204f2f9f3daedd988cb040"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_dc6f08e423e240a886af1a66cebb574d">
-    <AllocationContexts id="_4ac493c50506438e9c740073f8576189" AssemblyContext="_0b2a47483c24476b863a78b727026077" ResourceContainer="_c5e6b46e20ef42f09e2634a780c7d001"/>
-    <AllocationContexts id="_65a19489d1914ce79628483cf3d08e08" AssemblyContext="_9ab055044e164ef29c5eda057b09a362" ResourceContainer="_c5e6b46e20ef42f09e2634a780c7d001"/>
-    <NodeAllocationEnvironment id="_b545303de27e4270ae08080714d29137">
-      <ResourceContainers id="_c5e6b46e20ef42f09e2634a780c7d001" ResourcePower="80.0"/>
+  <NodeAllocations id="_4a7b6ba1993545e3a50a685cb010643c">
+    <AllocationContexts id="_1a3a81469255497294dfa48ca1df3ef4" AssemblyContext="_5ae74710d70349cd99283d3a0c80f333" ResourceContainer="_52add482b7234cdba74caf2f97bb80a1"/>
+    <AllocationContexts id="_a499a6a0bd7d4c9c8587cb2f8bd89dba" AssemblyContext="_dbc033f19222432799e01983d94f4f42" ResourceContainer="_52add482b7234cdba74caf2f97bb80a1"/>
+    <NodeAllocationEnvironment id="_7fb3a5cafcc24a2eab95094ec88c9743">
+      <ResourceContainers id="_52add482b7234cdba74caf2f97bb80a1" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_2b60cf8ac3ad4dd8835aa6127c4ca7eb" MiningProcessAssembly="_9ab055044e164ef29c5eda057b09a362" BlockValidatorAssembly="_0b2a47483c24476b863a78b727026077">
-      <AssemblyContexts id="_0b2a47483c24476b863a78b727026077">
+    <NodeSystem id="_fd8300d7d1e34fb284c1d3375fd059d3" MiningProcessAssembly="_dbc033f19222432799e01983d94f4f42" BlockValidatorAssembly="_5ae74710d70349cd99283d3a0c80f333">
+      <AssemblyContexts id="_5ae74710d70349cd99283d3a0c80f333">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_9ab055044e164ef29c5eda057b09a362">
+      <AssemblyContexts id="_dbc033f19222432799e01983d94f4f42">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_bd25f30903da4a1db37cfebc66cb6eab"/>
+      <Behavior id="_8e28a2ba67a34f89928dc08a4ae107f9"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_d99e0d6a5cc844ec9925c45b482e9103">
-    <AllocationContexts id="_0570e4fb97a14bdaad5a1d684fc14828" AssemblyContext="_17f867919aa1473892e0e7620bc768aa" ResourceContainer="_3ac68dd9bf46420ea464040e2549e812"/>
-    <AllocationContexts id="_1defdca8e0db4a128576f62527927b32" AssemblyContext="_aaae8e5f81fd4e06ad43366aa94e47ee" ResourceContainer="_3ac68dd9bf46420ea464040e2549e812"/>
-    <NodeAllocationEnvironment id="_25a4b7b35f1945d3b0f5d9cf54422d5e">
-      <ResourceContainers id="_3ac68dd9bf46420ea464040e2549e812" ResourcePower="100.0"/>
+  <NodeAllocations id="_18c7af7f170a46c696eee66d4c73ad19">
+    <AllocationContexts id="_0ce600c0a8e4447a90bf25f3dfe06ded" AssemblyContext="_fa32875e2e534a678e3c91b5468fbdc7" ResourceContainer="_bbc1d04008ca46c0b010fc5cc5cda1a5"/>
+    <AllocationContexts id="_213add2fe15f4734b77cee77e825342f" AssemblyContext="_7304b2fa93824a6c913eaf44576a7349" ResourceContainer="_bbc1d04008ca46c0b010fc5cc5cda1a5"/>
+    <NodeAllocationEnvironment id="_e9e1c7c3721b441f9de339f8d341b27e">
+      <ResourceContainers id="_bbc1d04008ca46c0b010fc5cc5cda1a5" ResourcePower="100.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_9d4945d8de244999a80f6698c089f052" MiningProcessAssembly="_aaae8e5f81fd4e06ad43366aa94e47ee" BlockValidatorAssembly="_17f867919aa1473892e0e7620bc768aa">
-      <AssemblyContexts id="_17f867919aa1473892e0e7620bc768aa">
+    <NodeSystem id="_8ee1c1fb45b44068afbdf34032fe4378" MiningProcessAssembly="_7304b2fa93824a6c913eaf44576a7349" BlockValidatorAssembly="_fa32875e2e534a678e3c91b5468fbdc7">
+      <AssemblyContexts id="_fa32875e2e534a678e3c91b5468fbdc7">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_aaae8e5f81fd4e06ad43366aa94e47ee">
+      <AssemblyContexts id="_7304b2fa93824a6c913eaf44576a7349">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_f12ab1effb764aeb8d97e825b1bc8c62"/>
+      <Behavior id="_810b5ed24acd4e0aacae745cd45c11f9"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_fc3c5a891b1d48f1b3293c084185cfbb">
-    <AllocationContexts id="_ce76623770a141299a004b5c4f6364ee" AssemblyContext="_5cacc467f4874213af193b4033c3b88a" ResourceContainer="_2080b82e9aab45439d6881711f23c5c7"/>
-    <AllocationContexts id="_60fc27e740f0418c8006e6ffec1d157a" AssemblyContext="_4e45955ec44440d782e2acd8f9b6be5e" ResourceContainer="_2080b82e9aab45439d6881711f23c5c7"/>
-    <NodeAllocationEnvironment id="_63cd852b9a9b492bb53cd891dd96ff27">
-      <ResourceContainers id="_2080b82e9aab45439d6881711f23c5c7" ResourcePower="200.0"/>
+  <NodeAllocations id="_7cb49c679d0541cbb7c7f3b3d250f526">
+    <AllocationContexts id="_9ff76613f0dc4b649ce8d4f9c46fabaa" AssemblyContext="_ce9b00c0db9548538bc5cca1a30a4dce" ResourceContainer="_f088717a28534df08d3da4c7fd787d0f"/>
+    <AllocationContexts id="_ccb9d65a5b274367aa03a478c5c05155" AssemblyContext="_b8112ef10c2a4d84b261a3dc8671dc44" ResourceContainer="_f088717a28534df08d3da4c7fd787d0f"/>
+    <NodeAllocationEnvironment id="_45c97b798d9f469b83ea102637a5c3df">
+      <ResourceContainers id="_f088717a28534df08d3da4c7fd787d0f" ResourcePower="200.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_95c454c74fa140b5b25486d49fbe7f59" MiningProcessAssembly="_4e45955ec44440d782e2acd8f9b6be5e" BlockValidatorAssembly="_5cacc467f4874213af193b4033c3b88a">
-      <AssemblyContexts id="_5cacc467f4874213af193b4033c3b88a">
+    <NodeSystem id="_3eafaffbdcbb4b23b9757467fa838706" MiningProcessAssembly="_b8112ef10c2a4d84b261a3dc8671dc44" BlockValidatorAssembly="_ce9b00c0db9548538bc5cca1a30a4dce">
+      <AssemblyContexts id="_ce9b00c0db9548538bc5cca1a30a4dce">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_4e45955ec44440d782e2acd8f9b6be5e">
+      <AssemblyContexts id="_b8112ef10c2a4d84b261a3dc8671dc44">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_633daf1a92ad432d86fd4798ad8d7970"/>
+      <Behavior id="_3fe5654133af47bf818a8b91dbc4b06a"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_790977383f2248e7853ae0ba74d6e9b4">
-    <AllocationContexts id="_e7c06e21cc5b4aceb03b888cecda8980" AssemblyContext="_010dce01e65741bd806c3ab21f97cb3a" ResourceContainer="_a379bc0506a44d8a9b6541615e3973f1"/>
-    <AllocationContexts id="_72a67370bc8749d0b20ff17e1d10f9fc" AssemblyContext="_bd2ac30d820b4b41b45eac4f5f6d305c" ResourceContainer="_a379bc0506a44d8a9b6541615e3973f1"/>
-    <NodeAllocationEnvironment id="_1c82ff5a16b94ee788b3466fc52bd280">
-      <ResourceContainers id="_a379bc0506a44d8a9b6541615e3973f1" ResourcePower="150.0"/>
+  <NodeAllocations id="_809fef3be702479080006cb1930e7dae">
+    <AllocationContexts id="_2fcbad8291894cdf9ca3ca03b90bcdf6" AssemblyContext="_9a1f64da54e74730a1445205db044272" ResourceContainer="_f08936cb43b14d6aa033f49bed46117e"/>
+    <AllocationContexts id="_3141355bf38547a09a442d425c71bcb0" AssemblyContext="_fb1a20216b124dc4b36ce3fec6945f84" ResourceContainer="_f08936cb43b14d6aa033f49bed46117e"/>
+    <NodeAllocationEnvironment id="_5001b2c7c6da4c819a1071d0e2929030">
+      <ResourceContainers id="_f08936cb43b14d6aa033f49bed46117e" ResourcePower="150.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_c143e9cd8f674ec9bb015c31173d3a0c" MiningProcessAssembly="_bd2ac30d820b4b41b45eac4f5f6d305c" BlockValidatorAssembly="_010dce01e65741bd806c3ab21f97cb3a">
-      <AssemblyContexts id="_010dce01e65741bd806c3ab21f97cb3a">
+    <NodeSystem id="_5c855b19507d4ae580b422cb3bbe63c3" MiningProcessAssembly="_fb1a20216b124dc4b36ce3fec6945f84" BlockValidatorAssembly="_9a1f64da54e74730a1445205db044272">
+      <AssemblyContexts id="_9a1f64da54e74730a1445205db044272">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_bd2ac30d820b4b41b45eac4f5f6d305c">
+      <AssemblyContexts id="_fb1a20216b124dc4b36ce3fec6945f84">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_b04e233c2c6f4358a0623bc3e419c8f2"/>
+      <Behavior id="_dd1f3e9c0d0d4e52a26a87fe46c760b2"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_72b709897e1d4cbaa9ea8ed7ee048a35">
-    <AllocationContexts id="_4aa12600a85442b79c854a24e9a15d27" AssemblyContext="_a40afa4840634b72925a20bae0016c53" ResourceContainer="_b9adf657581b46be9036cab7ca47bba3"/>
-    <AllocationContexts id="_27fe8657a622489a91e68991b03d0cb3" AssemblyContext="_92944ac169bc4bb9ad7cbb7b00915e9b" ResourceContainer="_b9adf657581b46be9036cab7ca47bba3"/>
-    <NodeAllocationEnvironment id="_753f2243634047adbe11fb0d42229556">
-      <ResourceContainers id="_b9adf657581b46be9036cab7ca47bba3" ResourcePower="80.0"/>
+  <NodeAllocations id="_21e02f8406514b278ad2be640348978f">
+    <AllocationContexts id="_3640a53bb651434c8758a28778b66a7f" AssemblyContext="_cb4c6936d94d46b7b693f4b73530a229" ResourceContainer="_6995caf8378744adaae829a780305c4b"/>
+    <AllocationContexts id="_9381f8e26dd748ecb00a084785298ca1" AssemblyContext="_b1d157be86dd403c8c63a366d7cbde34" ResourceContainer="_6995caf8378744adaae829a780305c4b"/>
+    <NodeAllocationEnvironment id="_827f88c856ac49b58f4dd127a9adb0dc">
+      <ResourceContainers id="_6995caf8378744adaae829a780305c4b" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_c3d57251b8d04f1794dce00497c3404b" MiningProcessAssembly="_92944ac169bc4bb9ad7cbb7b00915e9b" BlockValidatorAssembly="_a40afa4840634b72925a20bae0016c53">
-      <AssemblyContexts id="_a40afa4840634b72925a20bae0016c53">
+    <NodeSystem id="_699130d3fee242a8b9c400d8a252875e" MiningProcessAssembly="_b1d157be86dd403c8c63a366d7cbde34" BlockValidatorAssembly="_cb4c6936d94d46b7b693f4b73530a229">
+      <AssemblyContexts id="_cb4c6936d94d46b7b693f4b73530a229">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_92944ac169bc4bb9ad7cbb7b00915e9b">
+      <AssemblyContexts id="_b1d157be86dd403c8c63a366d7cbde34">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_abbfc05d8042467c9045cfd3bc458e77"/>
+      <Behavior id="_0c9508134b4b46e5964d2ccaa974eb75"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_3b4b2459f9be4b4890ae7e808b44e8eb">
-    <AllocationContexts id="_d20a4ad9f1c245ad9f2efaf2641d70f1" AssemblyContext="_479b5ea1fea540cd8d4ce63fcbe637da" ResourceContainer="_e05a840fb6de4ae8ac5d01d1a485bc67"/>
-    <AllocationContexts id="_1d85a34081884d218ff2bbc63f8b5e0d" AssemblyContext="_897fae813e8f41118401de8f2707e78a" ResourceContainer="_e05a840fb6de4ae8ac5d01d1a485bc67"/>
-    <NodeAllocationEnvironment id="_dab0115ee2d840a38bdda7faf4f863a2">
-      <ResourceContainers id="_e05a840fb6de4ae8ac5d01d1a485bc67" ResourcePower="130.0"/>
+  <NodeAllocations id="_3bd9ce4cd75f415abb5df78eb334068a">
+    <AllocationContexts id="_3b34296f877b4b43b818333655d3973c" AssemblyContext="_295bd806a6ab4943ae442b84afdfc261" ResourceContainer="_c3a9c9078bcb4b32bd1c8a0ebf18d1ed"/>
+    <AllocationContexts id="_f42cba260ecd4e929b0cd090567dd880" AssemblyContext="_3e2f4d3086d14497a6798eec0c4be0f5" ResourceContainer="_c3a9c9078bcb4b32bd1c8a0ebf18d1ed"/>
+    <NodeAllocationEnvironment id="_83fbdf0faa4847c285cf2f9ce00a8b3a">
+      <ResourceContainers id="_c3a9c9078bcb4b32bd1c8a0ebf18d1ed" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_f8f6c7f23f5845489bdd08655d5157d5" MiningProcessAssembly="_897fae813e8f41118401de8f2707e78a" BlockValidatorAssembly="_479b5ea1fea540cd8d4ce63fcbe637da">
-      <AssemblyContexts id="_479b5ea1fea540cd8d4ce63fcbe637da">
+    <NodeSystem id="_16e3b5729be74b439d81488bbe4d3d10" MiningProcessAssembly="_3e2f4d3086d14497a6798eec0c4be0f5" BlockValidatorAssembly="_295bd806a6ab4943ae442b84afdfc261">
+      <AssemblyContexts id="_295bd806a6ab4943ae442b84afdfc261">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_897fae813e8f41118401de8f2707e78a">
+      <AssemblyContexts id="_3e2f4d3086d14497a6798eec0c4be0f5">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_6dbd18bd4a6e49c4bfc1655a350565a6"/>
+      <Behavior id="_caa8b7774d6d4955856d361236765d16"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_c56190c9d02c4c56b31f3f0fc9d1cf64">
-    <AllocationContexts id="_dd42d542b2e94944b2bbb55662935504" AssemblyContext="_dfc109ed73934a02bc80cd8d388184a4" ResourceContainer="_0baaf468aeb64fcaba14e854a2bcc052"/>
-    <AllocationContexts id="_2aebdefcee5943e6bc9f3cf6e4f9bb5e" AssemblyContext="_c2e58d3029f14aae9b8c7dc2ba87fc68" ResourceContainer="_0baaf468aeb64fcaba14e854a2bcc052"/>
-    <NodeAllocationEnvironment id="_715685cea73c42eabdc3f7244b7e5409">
-      <ResourceContainers id="_0baaf468aeb64fcaba14e854a2bcc052" ResourcePower="130.0"/>
+  <NodeAllocations id="_6c35ba23f91d4cc78e4122d45e91d038">
+    <AllocationContexts id="_f7bfd18819f241779bce5b82ac55ce52" AssemblyContext="_c1c51a1a404c4e698d2a9fab5b726cf9" ResourceContainer="_f10af327825d497eb03c5d432e64c9f2"/>
+    <AllocationContexts id="_8625624441dd44c485e8da683bd0d5ca" AssemblyContext="_4b54c6d02bae4848b0e162029c78115a" ResourceContainer="_f10af327825d497eb03c5d432e64c9f2"/>
+    <NodeAllocationEnvironment id="_aaa258e512604f85968f4be13938924b">
+      <ResourceContainers id="_f10af327825d497eb03c5d432e64c9f2" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_f4bf48d2b8904440b425fbd890416b33" MiningProcessAssembly="_c2e58d3029f14aae9b8c7dc2ba87fc68" BlockValidatorAssembly="_dfc109ed73934a02bc80cd8d388184a4">
-      <AssemblyContexts id="_dfc109ed73934a02bc80cd8d388184a4">
+    <NodeSystem id="_97d2fb66a8c64d4d81826c8e21fbb4e5" MiningProcessAssembly="_4b54c6d02bae4848b0e162029c78115a" BlockValidatorAssembly="_c1c51a1a404c4e698d2a9fab5b726cf9">
+      <AssemblyContexts id="_c1c51a1a404c4e698d2a9fab5b726cf9">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_c2e58d3029f14aae9b8c7dc2ba87fc68">
+      <AssemblyContexts id="_4b54c6d02bae4848b0e162029c78115a">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_98b076ee7e4e46b493851e2efba2d737"/>
+      <Behavior id="_c763682d4e0a46a99aa125f3efa2d78c"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_daa9089ba47942b59220dccef51ce419">
-    <AllocationContexts id="_400e13e129b845f8833b03e4ea0cc481" AssemblyContext="_8df849d32e354a4abcb49fd8ae32f2d3" ResourceContainer="_154d5cd2af0c414ba1e9ada85a099ce0"/>
-    <AllocationContexts id="_4d642b3673894204bac9269c0cf2b686" AssemblyContext="_bfee4dfd51ca4dc196d52681a3f97507" ResourceContainer="_154d5cd2af0c414ba1e9ada85a099ce0"/>
-    <NodeAllocationEnvironment id="_c5d0a8389b254e5190a051c589a5ba75">
-      <ResourceContainers id="_154d5cd2af0c414ba1e9ada85a099ce0" ResourcePower="160.0"/>
+  <NodeAllocations id="_7a9e170d1ded4d9caa9e24d7d6d2e5c8">
+    <AllocationContexts id="_e9adb6c9a840487e8e43746678d49fed" AssemblyContext="_b83ab6b66d604b059b594eea1cc7d8cb" ResourceContainer="_ba4cfe46c9e24a2bbc8cfde00606003a"/>
+    <AllocationContexts id="_37242e2583904a1b93c99a77f05b2f73" AssemblyContext="_5ea82f54d155449f9283e1549b3d6d70" ResourceContainer="_ba4cfe46c9e24a2bbc8cfde00606003a"/>
+    <NodeAllocationEnvironment id="_4b04c1c5975f470482f6ea4c47206972">
+      <ResourceContainers id="_ba4cfe46c9e24a2bbc8cfde00606003a" ResourcePower="160.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_b9acfc24c89f4fa5a0b97f5751e2c0ed" MiningProcessAssembly="_bfee4dfd51ca4dc196d52681a3f97507" BlockValidatorAssembly="_8df849d32e354a4abcb49fd8ae32f2d3">
-      <AssemblyContexts id="_8df849d32e354a4abcb49fd8ae32f2d3">
+    <NodeSystem id="_adf08dc005864bd88be9a34ac07a3c63" MiningProcessAssembly="_5ea82f54d155449f9283e1549b3d6d70" BlockValidatorAssembly="_b83ab6b66d604b059b594eea1cc7d8cb">
+      <AssemblyContexts id="_b83ab6b66d604b059b594eea1cc7d8cb">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_bfee4dfd51ca4dc196d52681a3f97507">
+      <AssemblyContexts id="_5ea82f54d155449f9283e1549b3d6d70">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_624b563089784a4cacd95da6dbc4e967"/>
+      <Behavior id="_aed236ca046b45429a46f0fcba56b4cc"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_9d5c2b8706ee4d598ced412ca2d9361d">
-    <AllocationContexts id="_31e2c5daf7af469e86365da39a0a4211" AssemblyContext="_485e653a50cb4282b80fe14101efe506" ResourceContainer="_6071e5a630404ff2b21cee20fa519a4e"/>
-    <AllocationContexts id="_3b13e4db318e492184c68b8bfa8bb1e5" AssemblyContext="_117ce4a060634f998dc3a68a2f253c67" ResourceContainer="_6071e5a630404ff2b21cee20fa519a4e"/>
-    <NodeAllocationEnvironment id="_091e8b1c38df412b8b33ab180aa1ff44">
-      <ResourceContainers id="_6071e5a630404ff2b21cee20fa519a4e" ResourcePower="80.0"/>
+  <NodeAllocations id="_d5d6630c1d7f4fada5aa60f884057fbc">
+    <AllocationContexts id="_2aadcb5dcb424893ab3a3f3dd5b594d7" AssemblyContext="_f7883e49ef924cd99df5adda8b3db3b2" ResourceContainer="_c8eb1c17893f4bd8ae1d7467df96752a"/>
+    <AllocationContexts id="_97ab2949cc6744d3ab7763e6ff393709" AssemblyContext="_a797d26062f54f46ac0d89ca56b6c57f" ResourceContainer="_c8eb1c17893f4bd8ae1d7467df96752a"/>
+    <NodeAllocationEnvironment id="_f4ecf2fd4be34627b1b9fe3a898777b4">
+      <ResourceContainers id="_c8eb1c17893f4bd8ae1d7467df96752a" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_fbc3cf0f820b44a1b425269f2d7376af" MiningProcessAssembly="_117ce4a060634f998dc3a68a2f253c67" BlockValidatorAssembly="_485e653a50cb4282b80fe14101efe506">
-      <AssemblyContexts id="_485e653a50cb4282b80fe14101efe506">
+    <NodeSystem id="_6cd31bfd766f4ae59da8f66c209b644f" MiningProcessAssembly="_a797d26062f54f46ac0d89ca56b6c57f" BlockValidatorAssembly="_f7883e49ef924cd99df5adda8b3db3b2">
+      <AssemblyContexts id="_f7883e49ef924cd99df5adda8b3db3b2">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_117ce4a060634f998dc3a68a2f253c67">
+      <AssemblyContexts id="_a797d26062f54f46ac0d89ca56b6c57f">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_c6376dda05b441c38de630911194b7e1"/>
+      <Behavior id="_d7f692788b03482cae9e590a872b2a24"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_a63e704f29f0441890ec9772841778ec">
-    <AllocationContexts id="_bd487134e676472b8735f4e302bae32d" AssemblyContext="_d58e628cc3544945b8a54831d63d0a57" ResourceContainer="_3873e9bd85c14d419fc3e21fd507651e"/>
-    <AllocationContexts id="_bdbfe1adc3394a42bf79487d116b9c48" AssemblyContext="_baa17e28ef724379b3f0b8c5906de161" ResourceContainer="_3873e9bd85c14d419fc3e21fd507651e"/>
-    <NodeAllocationEnvironment id="_8d5ad7ca406141058fbbae7e4651959a">
-      <ResourceContainers id="_3873e9bd85c14d419fc3e21fd507651e" ResourcePower="100.0"/>
+  <NodeAllocations id="_edf07a5b682f4bf89521c78abafb0f45">
+    <AllocationContexts id="_3e18b0e3605246079a885e43f96637e1" AssemblyContext="_be3cc8c2d971485baf11d9f4c0aa14b7" ResourceContainer="_99704426fc7d46d68b564d115793e186"/>
+    <AllocationContexts id="_87015e83e058479fa45703d6f3eb01e7" AssemblyContext="_85179166498b4063b7c7abba37d33ea2" ResourceContainer="_99704426fc7d46d68b564d115793e186"/>
+    <NodeAllocationEnvironment id="_4937057548394fbe9ec84b0b5ab8cfc0">
+      <ResourceContainers id="_99704426fc7d46d68b564d115793e186" ResourcePower="100.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_58050bf183ff4992822341bcf3c42d66" MiningProcessAssembly="_baa17e28ef724379b3f0b8c5906de161" BlockValidatorAssembly="_d58e628cc3544945b8a54831d63d0a57">
-      <AssemblyContexts id="_d58e628cc3544945b8a54831d63d0a57">
+    <NodeSystem id="_662a16d3b20447c89853f040db382794" MiningProcessAssembly="_85179166498b4063b7c7abba37d33ea2" BlockValidatorAssembly="_be3cc8c2d971485baf11d9f4c0aa14b7">
+      <AssemblyContexts id="_be3cc8c2d971485baf11d9f4c0aa14b7">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_baa17e28ef724379b3f0b8c5906de161">
+      <AssemblyContexts id="_85179166498b4063b7c7abba37d33ea2">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_8917de4f97e24ebaac1db2a0b976e611"/>
+      <Behavior id="_f99084a4ec06457697163dfc9155cf53"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_7509e30e12c04593a2763c9add33597e">
-    <AllocationContexts id="_106b8296a28e4c83bd2ebcbb78fa727c" AssemblyContext="_de6d2cc33cda45fd8ee5dc87081ec957" ResourceContainer="_1154de121d2c41a895dfb52e8cb7cf0d"/>
-    <AllocationContexts id="_db9831c6062c41a289e1f30100691418" AssemblyContext="_96c3523fe87e40f68afacc073c59e9f3" ResourceContainer="_1154de121d2c41a895dfb52e8cb7cf0d"/>
-    <NodeAllocationEnvironment id="_d93cf3cfa59e4c378882cc76d9b82ca3">
-      <ResourceContainers id="_1154de121d2c41a895dfb52e8cb7cf0d" ResourcePower="200.0"/>
+  <NodeAllocations id="_02e3056b02c14261985d8bf7a03c4bc9">
+    <AllocationContexts id="_9bf7e65feec842959c357d17d7aa49f8" AssemblyContext="_4214b06bf9bf4c97b35280a4cdb1838a" ResourceContainer="_a957a84a6b8c4edf883bfb70f249ad08"/>
+    <AllocationContexts id="_228a28a3b91e4c9abaa99014e92c3f2a" AssemblyContext="_eb053b80ecf542e79a6f333289210303" ResourceContainer="_a957a84a6b8c4edf883bfb70f249ad08"/>
+    <NodeAllocationEnvironment id="_c1bdee38050d4cf9a67263f715b7558c">
+      <ResourceContainers id="_a957a84a6b8c4edf883bfb70f249ad08" ResourcePower="200.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_dcea6757e8304aba8da1c210fa2c0091" MiningProcessAssembly="_96c3523fe87e40f68afacc073c59e9f3" BlockValidatorAssembly="_de6d2cc33cda45fd8ee5dc87081ec957">
-      <AssemblyContexts id="_de6d2cc33cda45fd8ee5dc87081ec957">
+    <NodeSystem id="_0bc8f4bece2049daaa0b55cbd0b76d11" MiningProcessAssembly="_eb053b80ecf542e79a6f333289210303" BlockValidatorAssembly="_4214b06bf9bf4c97b35280a4cdb1838a">
+      <AssemblyContexts id="_4214b06bf9bf4c97b35280a4cdb1838a">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_96c3523fe87e40f68afacc073c59e9f3">
+      <AssemblyContexts id="_eb053b80ecf542e79a6f333289210303">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_83e0575c25b54e4296298a0d9cdf8635"/>
+      <Behavior id="_ca4a207273584dac89a43412d8093f37"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_d034749bfde541288270f18c23283f57">
-    <AllocationContexts id="_2ee3733ac57c4b298801f2df1c06cb18" AssemblyContext="_3a9e7a5fd50a42fc99855dcd2fd69b25" ResourceContainer="_5160c5de23de45f587613db9a3177c09"/>
-    <AllocationContexts id="_66ff893022d145e8b037aac6e49c3d5f" AssemblyContext="_2185119e552443398f0dd699951deade" ResourceContainer="_5160c5de23de45f587613db9a3177c09"/>
-    <NodeAllocationEnvironment id="_5888a9dfda7e49969d54c063a9db258e">
-      <ResourceContainers id="_5160c5de23de45f587613db9a3177c09" ResourcePower="150.0"/>
+  <NodeAllocations id="_dd387119800e4fda810cb2fee30ae73c">
+    <AllocationContexts id="_ce193be5854645168fbb6ed6244b943a" AssemblyContext="_4bff56ab67794cf2b75e7d6077bb2821" ResourceContainer="_18817977c91140f0a31c29090842ab57"/>
+    <AllocationContexts id="_41f2666cb67f4136972d22f133330d24" AssemblyContext="_1b210550c26e46a8a3de4057e019cd36" ResourceContainer="_18817977c91140f0a31c29090842ab57"/>
+    <NodeAllocationEnvironment id="_b5b33f658f664c8eb73e1544849fad91">
+      <ResourceContainers id="_18817977c91140f0a31c29090842ab57" ResourcePower="150.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_3568f206cfb44f5b96e7a3add2feee9f" MiningProcessAssembly="_2185119e552443398f0dd699951deade" BlockValidatorAssembly="_3a9e7a5fd50a42fc99855dcd2fd69b25">
-      <AssemblyContexts id="_3a9e7a5fd50a42fc99855dcd2fd69b25">
+    <NodeSystem id="_ae41d818658048d69a02f5048881bf22" MiningProcessAssembly="_1b210550c26e46a8a3de4057e019cd36" BlockValidatorAssembly="_4bff56ab67794cf2b75e7d6077bb2821">
+      <AssemblyContexts id="_4bff56ab67794cf2b75e7d6077bb2821">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_2185119e552443398f0dd699951deade">
+      <AssemblyContexts id="_1b210550c26e46a8a3de4057e019cd36">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_12d404699cbc434f9977f21dd8cbdbb9"/>
+      <Behavior id="_d00b6514ff5944e29035f83e61836a1f"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_6fd635ce2ce840b49137e26d9f01d9b7">
-    <AllocationContexts id="_e8630e038a034e309ef7c91016a480f3" AssemblyContext="_5865dde36b39487db01c5ecefd533fa2" ResourceContainer="_40566e092f6d46319a62907c3c887e26"/>
-    <AllocationContexts id="_a22799b99ce646de9d97b8a2025d2db4" AssemblyContext="_601ed5353c6f4ac495bf4b895fbfb469" ResourceContainer="_40566e092f6d46319a62907c3c887e26"/>
-    <NodeAllocationEnvironment id="_d577691a84a14d218fe15b8e1e0cad96">
-      <ResourceContainers id="_40566e092f6d46319a62907c3c887e26" ResourcePower="80.0"/>
+  <NodeAllocations id="_95ed4fcbaf9c443381687e0b9c1597cb">
+    <AllocationContexts id="_66f4ba76f4ef41229aef6410a9aecd72" AssemblyContext="_6091451500884a6699699c1165fb06ac" ResourceContainer="_bcad2ce57ec74980b3e5b00a7a616180"/>
+    <AllocationContexts id="_ba765a2ef1bb4ab8be730b9964e199ad" AssemblyContext="_470569547c9741d5b924828bf15c44a8" ResourceContainer="_bcad2ce57ec74980b3e5b00a7a616180"/>
+    <NodeAllocationEnvironment id="_a1455af43b1444cba6fa450254e3b9a0">
+      <ResourceContainers id="_bcad2ce57ec74980b3e5b00a7a616180" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_a6f3d4c9e66745b19585af5505bd52bf" MiningProcessAssembly="_601ed5353c6f4ac495bf4b895fbfb469" BlockValidatorAssembly="_5865dde36b39487db01c5ecefd533fa2">
-      <AssemblyContexts id="_5865dde36b39487db01c5ecefd533fa2">
+    <NodeSystem id="_e5de35ff06a6496bb51d6b8378e2e77d" MiningProcessAssembly="_470569547c9741d5b924828bf15c44a8" BlockValidatorAssembly="_6091451500884a6699699c1165fb06ac">
+      <AssemblyContexts id="_6091451500884a6699699c1165fb06ac">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_601ed5353c6f4ac495bf4b895fbfb469">
+      <AssemblyContexts id="_470569547c9741d5b924828bf15c44a8">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_3f463773b1b7484ea3367db4d3b7fc32"/>
+      <Behavior id="_7416935aa81b4c9abe1960d7611e042e"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_a9ce516fb85042cca1a54cfef17cd643">
-    <AllocationContexts id="_ed6b36d7a68348ed80a48e582c1f8ce0" AssemblyContext="_9c25610417c34cdea24c3cf62e7e230c" ResourceContainer="_28dfaeaf5bc54242bb740e09a2e8dce8"/>
-    <AllocationContexts id="_c452a4b671fc40199220bcd2d3102b20" AssemblyContext="_7b4f5b0ede9a47de8ad9656c3d84cf0e" ResourceContainer="_28dfaeaf5bc54242bb740e09a2e8dce8"/>
-    <NodeAllocationEnvironment id="_4a40430392cd43f08893a4f0a12ff22b">
-      <ResourceContainers id="_28dfaeaf5bc54242bb740e09a2e8dce8" ResourcePower="130.0"/>
+  <NodeAllocations id="_95d2856f553041fe9a730e57f73ee631">
+    <AllocationContexts id="_a54f42e094194a428264dc8fce8efcc7" AssemblyContext="_39810ca3bc594eca8beb5d8a704a715e" ResourceContainer="_1284d2fba49b46c595455c6ea1569eab"/>
+    <AllocationContexts id="_94beb8a0b2e74c889653c4e635d151dd" AssemblyContext="_b43ac299e420468cb1a9a61a66f644d7" ResourceContainer="_1284d2fba49b46c595455c6ea1569eab"/>
+    <NodeAllocationEnvironment id="_1346dea7b5c64d3f83d725e304407cc2">
+      <ResourceContainers id="_1284d2fba49b46c595455c6ea1569eab" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_b40d2e03a8d7495690194cdef3ef9ac8" MiningProcessAssembly="_7b4f5b0ede9a47de8ad9656c3d84cf0e" BlockValidatorAssembly="_9c25610417c34cdea24c3cf62e7e230c">
-      <AssemblyContexts id="_9c25610417c34cdea24c3cf62e7e230c">
+    <NodeSystem id="_cbaf7e10146e45edb2c5fd32c8b47bf1" MiningProcessAssembly="_b43ac299e420468cb1a9a61a66f644d7" BlockValidatorAssembly="_39810ca3bc594eca8beb5d8a704a715e">
+      <AssemblyContexts id="_39810ca3bc594eca8beb5d8a704a715e">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_7b4f5b0ede9a47de8ad9656c3d84cf0e">
+      <AssemblyContexts id="_b43ac299e420468cb1a9a61a66f644d7">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_7325ed01b72a420e99744dd28f3d977c"/>
+      <Behavior id="_f65daa17c5164dd190d20c7beb96d2b2"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
-  <NodeAllocations id="_23b204f0f4a24653944ee2e52aa7abda">
-    <AllocationContexts id="_9241f53d30d149c08644064ec305dea4" AssemblyContext="_99b43c32a23c4c16b18fc25fc98cd79f" ResourceContainer="_06a598914c1a4cd5bf90aec61894e480"/>
-    <AllocationContexts id="_84b14fa81dea43c0a2cf01078030dfd8" AssemblyContext="_9dec8d6229174815b20d3d458efc74ea" ResourceContainer="_06a598914c1a4cd5bf90aec61894e480"/>
-    <NodeAllocationEnvironment id="_a46986e12845455abea876db7313f6bd">
-      <ResourceContainers id="_06a598914c1a4cd5bf90aec61894e480" ResourcePower="130.0"/>
+  <NodeAllocations id="_d6b726a7a99f4cb68d1da3a702e18f7c">
+    <AllocationContexts id="_1a8410d478a049579cbf8267a6cb1c2b" AssemblyContext="_40581f25a37e4eeb87898162823dea6c" ResourceContainer="_e9ef027bb96d4bc9bd062901e5268432"/>
+    <AllocationContexts id="_09a46e7542fd49f4a194e680c11345cf" AssemblyContext="_94cf3eddc8b94f98b6947e146a04c492" ResourceContainer="_e9ef027bb96d4bc9bd062901e5268432"/>
+    <NodeAllocationEnvironment id="_108db7e79f51452a94a43ad3d16b9007">
+      <ResourceContainers id="_e9ef027bb96d4bc9bd062901e5268432" ResourcePower="130.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_8692bd4183af49a58eec6ec76521ecb8" MiningProcessAssembly="_9dec8d6229174815b20d3d458efc74ea" BlockValidatorAssembly="_99b43c32a23c4c16b18fc25fc98cd79f">
-      <AssemblyContexts id="_99b43c32a23c4c16b18fc25fc98cd79f">
+    <NodeSystem id="_f8a89fbbb3344563a856e3a14c17ad1a" MiningProcessAssembly="_94cf3eddc8b94f98b6947e146a04c492" BlockValidatorAssembly="_40581f25a37e4eeb87898162823dea6c">
+      <AssemblyContexts id="_40581f25a37e4eeb87898162823dea6c">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_9dec8d6229174815b20d3d458efc74ea">
+      <AssemblyContexts id="_94cf3eddc8b94f98b6947e146a04c492">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_8f60ea48c8c74e86a67f2d5813ab8603"/>
+      <Behavior id="_e535c50bb03443669caa3864c0d33b1b"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_bae972c7b3304d9eb776579fa687b89f"/>
   </NodeAllocations>
-  <NodeAllocations id="_d83796d530d1476b87f664d63c76a7b4">
-    <AllocationContexts id="_322f7a3d9de2436495cf6ff90c3d02ed" AssemblyContext="_ef8abee2cb4d4ab09c831f453327dcc4" ResourceContainer="_1f087d7657be456398952846cf7b5a23"/>
-    <AllocationContexts id="_943eaaee33b74ec7a6c0763f1a7d4f99" AssemblyContext="_5c03ef6a1d544f9ea1df133d746fc9a8" ResourceContainer="_1f087d7657be456398952846cf7b5a23"/>
-    <NodeAllocationEnvironment id="_70cdc6facb5f4ac29e99213f247262df">
-      <ResourceContainers id="_1f087d7657be456398952846cf7b5a23" ResourcePower="160.0"/>
+  <NodeAllocations id="_ab0ec489b4484e148326707482d86077">
+    <AllocationContexts id="_5a93118e3a65432f9b797c022ca7acc9" AssemblyContext="_b057f433052c451c9d9f511b2e64c52b" ResourceContainer="_4ebd1999497f46f196665efe79274aa3"/>
+    <AllocationContexts id="_50b01ee352b644b08454546e7e5c7d4f" AssemblyContext="_da2a25284da440e8a0491024d637a42e" ResourceContainer="_4ebd1999497f46f196665efe79274aa3"/>
+    <NodeAllocationEnvironment id="_8bc89532dfc0485d9294a85b51f0175b">
+      <ResourceContainers id="_4ebd1999497f46f196665efe79274aa3" ResourcePower="160.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_1b72960389bc493bb291af7277ba61e0" MiningProcessAssembly="_5c03ef6a1d544f9ea1df133d746fc9a8" BlockValidatorAssembly="_ef8abee2cb4d4ab09c831f453327dcc4">
-      <AssemblyContexts id="_ef8abee2cb4d4ab09c831f453327dcc4">
+    <NodeSystem id="_86d455b75abd4b6e8e3b93c4cdc816d4" MiningProcessAssembly="_da2a25284da440e8a0491024d637a42e" BlockValidatorAssembly="_b057f433052c451c9d9f511b2e64c52b">
+      <AssemblyContexts id="_b057f433052c451c9d9f511b2e64c52b">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_5c03ef6a1d544f9ea1df133d746fc9a8">
+      <AssemblyContexts id="_da2a25284da440e8a0491024d637a42e">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_0b4f4e91b14d41c6bb095be9c0a80b09"/>
+      <Behavior id="_6ad864c3d4934acba4844de2d04b5814"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_28aaa1d799014a98aaf9261a0c51efab"/>
   </NodeAllocations>
-  <NodeAllocations id="_b354c13aa4744c968b75b21d69395dd8">
-    <AllocationContexts id="_22bf8a33c451421c89562e2718af5ae1" AssemblyContext="_fc917428e6354f20977a64635d2a29e4" ResourceContainer="_593ffd23f85c428bbac4651eecd425bb"/>
-    <AllocationContexts id="_70a581572f40422687d3000d6be9ad40" AssemblyContext="_cb3c9893ec8c4bbe91df426734733eb1" ResourceContainer="_593ffd23f85c428bbac4651eecd425bb"/>
-    <NodeAllocationEnvironment id="_5dc1df98f4224248a1dd1b8d76532d8c">
-      <ResourceContainers id="_593ffd23f85c428bbac4651eecd425bb" ResourcePower="80.0"/>
+  <NodeAllocations id="_1010200d45674bacace4051fcc04e6a7">
+    <AllocationContexts id="_98c04b0a90b9437c816b5665b2cad005" AssemblyContext="_88f54061bfac4f779347313644619280" ResourceContainer="_e30fab9c4c1e444682ae614b2ac995a2"/>
+    <AllocationContexts id="_38927cdf7b66427ab4de9bee789b5450" AssemblyContext="_5f89f5190f344b0f93464f0ccb01cd78" ResourceContainer="_e30fab9c4c1e444682ae614b2ac995a2"/>
+    <NodeAllocationEnvironment id="_ee7554c1f70b4108a5a18fb8e552b108">
+      <ResourceContainers id="_e30fab9c4c1e444682ae614b2ac995a2" ResourcePower="80.0"/>
     </NodeAllocationEnvironment>
-    <NodeSystem id="_56ab92083e1d4ddb9f9e4d62d5950a36" MiningProcessAssembly="_cb3c9893ec8c4bbe91df426734733eb1" BlockValidatorAssembly="_fc917428e6354f20977a64635d2a29e4">
-      <AssemblyContexts id="_fc917428e6354f20977a64635d2a29e4">
+    <NodeSystem id="_003c1a41fcc2466d98c34bf23a4e846a" MiningProcessAssembly="_5f89f5190f344b0f93464f0ccb01cd78" BlockValidatorAssembly="_88f54061bfac4f779347313644619280">
+      <AssemblyContexts id="_88f54061bfac4f779347313644619280">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:BlockValidatorComponent" href="Net.bscmrepository#_a4aa4b7a95c64f7f90165c85b9fdca1b"/>
       </AssemblyContexts>
-      <AssemblyContexts id="_cb3c9893ec8c4bbe91df426734733eb1">
+      <AssemblyContexts id="_5f89f5190f344b0f93464f0ccb01cd78">
         <EncapsulatedComponent xsi:type="blockchainsystemComponentRepository:MiningProcessComponent" href="Net.bscmrepository#_ccf1548660784b1dbd9fe8cc948cf704"/>
       </AssemblyContexts>
-      <Behavior id="_9ca51638eb844e78ac80523080ff7ef3"/>
+      <Behavior id="_15f4eaeca0d9482db63adc9d97da0cb6"/>
     </NodeSystem>
     <GeographicalRegion href="Net.geographicalregions#_2f5fe246d03a49dab9777834de6aa4b5"/>
   </NodeAllocations>
