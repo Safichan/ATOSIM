@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<P2PNetwork:P2PNetwork xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:P2PNetwork="http://palladiosimulator.org/BlockchainSystemComponentModel/P2PNetwork/1.0" id="_AJ8N4H4HEfCZr6you-1K9Q">
+  <Topology xsi:type="P2PNetwork:ConnectedSubgraphsNetworkTopology" id="_A_adUX4HEfCZr6you-1K9Q">
+    <Subgraphs id="_BjCu0H4HEfCZr6you-1K9Q" Connectivity="3">
+      <NodeTemplates id="_ca287b7611014e31869baf5fe156724d" NumberOfNodeOccurences="1">
+        <Allocation href="Net.nodeallocation#_28f869bf5f454231b1e6c249af70b539"/>
+      </NodeTemplates>
+      <NodeTemplates id="_10d3f1a5809044b6977f3b66f3f88939" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_73cdfdd59fa34c6887739c1e81ad2450"/>
+      </NodeTemplates>
+      <NodeTemplates id="_20bf2a23c0fb46f6ae732ac4dbec0d6b" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_dfbd09456b9d4536807b003d6079eba9"/>
+      </NodeTemplates>
+      <NodeTemplates id="_c4ca36cadfb6460cb4a282b3b939bb32" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_bd9db73df7774d13af1855f5216e249f"/>
+      </NodeTemplates>
+      <NodeTemplates id="_965fa5175d4f48faba784a5fb132af80" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_6be0d6fc142a45708713acbd50850b3b"/>
+      </NodeTemplates>
+      <NodeTemplates id="_99bac27091474d29b6a5dae8992dfcc2" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_4ddf937cafc34911b135dfc9c7569928"/>
+      </NodeTemplates>
+      <NodeTemplates id="_50160bce8e094e968d19192068d64081" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_27d92df9695a4613a7fde64a8ec9b401"/>
+      </NodeTemplates>
+      <NodeTemplates id="_9cdadcda526743928b4c25aa28b1d42b" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_e7e46f313a524f279dfb8ac3ba9905bf"/>
+      </NodeTemplates>
+      <NodeTemplates id="_fea8b1a37b3c4e4fa93792c49fd914e6" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_f6ec071b180d44c598affce538a0a6c5"/>
+      </NodeTemplates>
+      <NodeTemplates id="_76cfe3e47c63478dacc40fac8c06c185" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_125109d7045e41cf891b6bf26e737ed7"/>
+      </NodeTemplates>
+      <NodeTemplates id="_94a0dab0a4084cb78baedb2c76086827" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_f29455a5cca14d95b4700fc893f38f92"/>
+      </NodeTemplates>
+      <NodeTemplates id="_3b76600d7f794e0abc00464f8c2c911d" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_daa284db90fd4e3287d75a3cbe89cf88"/>
+      </NodeTemplates>
+      <NodeTemplates id="_a9ee7142719c4337990c96994e04e396" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_a83783d7f987451182791d7a08f14981"/>
+      </NodeTemplates>
+      <NodeTemplates id="_97d3d0b710764bc6a9f3667bd14fcdeb" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_7efed019bfd345a19fe219e3b3eabc74"/>
+      </NodeTemplates>
+      <NodeTemplates id="_9c343b59a8ee43fdb0b431e4bbab1a27" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_a01d936e3363455197d7641c172ad65d"/>
+      </NodeTemplates>
+      <NodeTemplates id="_ef480c79a0f84db8b5dc2a4f66cd7171" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_41e1914fec324137bf958cd2b1205e1e"/>
+      </NodeTemplates>
+      <NodeTemplates id="_614baf4fd3984c28812c3eb29ea0eda5" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_56f799be670b4e8ba5a1cbaf31960eac"/>
+      </NodeTemplates>
+      <NodeTemplates id="_f20fe197347e41a3a01c4fc91af0081e" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_d1bdba3188aa418eb067fe776e2a5f04"/>
+      </NodeTemplates>
+      <NodeTemplates id="_74c6c1272c44409ea8a1a1baf56b0155" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_f6bd0cce8d874295a33e2810631031e2"/>
+      </NodeTemplates>
+      <NodeTemplates id="_7614d155fce2487ca4d4113d5b27fd28" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_0d079509b9864f22a4bdf42c791580e5"/>
+      </NodeTemplates>
+      <NodeTemplates id="_bb5313f5b90e4bfcba4074dfc7fed47e" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_d93964c9abf343bd956875414e5679c2"/>
+      </NodeTemplates>
+      <NodeTemplates id="_9e781940cc8846888ebf2006051fc678" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_5d8c1f75c47c4409bbdbee2ec22a6cb4"/>
+      </NodeTemplates>
+      <NodeTemplates id="_500f267b46704156b9aabaf73b95e7e0" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_e67bb134894a4fefb7e24b7fb3a9eab2"/>
+      </NodeTemplates>
+      <NodeTemplates id="_44c89b36c65a41ef91e2e69680795118" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_15321e1b30d14640810de36694127ce0"/>
+      </NodeTemplates>
+      <NodeTemplates id="_82831b05653f40af956c841da3cc473c" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_6b40d454aa5746348de8835047c33b92"/>
+      </NodeTemplates>
+      <NodeTemplates id="_c278f4e5908e41888fcfc27ebcbd8fcf" NumberOfNodeOccurences="4">
+        <Allocation href="Net.nodeallocation#_c53621ec9c8943e396c9684fac2f2de3"/>
+      </NodeTemplates>
+      <LinkAllocation href="Net.linkallocation#_5f3dcd0d8feb4fa48360b2a3625d5665"/>
+    </Subgraphs>
+  </Topology>
+</P2PNetwork:P2PNetwork>

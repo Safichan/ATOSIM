@@ -140,7 +140,7 @@ public abstract class ThreesimBlockchainSystemFactory {
                         designBlockchainSystem.getSpecification().getBlockReward(),
                         effectiveParameters.getTransactionGenerationMode(), rootSeed,
                         getNodeIdToIndexMapping(networkCreationResult), crashPlan);
-
+       
         return new BlockchainSystemWithParameters(system, effectiveParameters, topologyDeterminismInfo);
     }
     

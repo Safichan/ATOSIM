@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<attackmodel:AttackScenario xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:attackmodel="http://palladiosimulator.org/BlockchainSystemComponentModel/AttackModel/1.0" id="_6zKNIFkVEfGJnbTgRki9JA">
+  <attack xsi:type="attackmodel:SelfishMiningAttack" id="_7H2DsFkVEfGJnbTgRki9JA" monitoredNodes="_567504d84f31424da6d2b55f98e0090c" gamma="0.8665017451494401"/>
+  <attackers id="_567504d84f31424da6d2b55f98e0090c" powerShare="0.25474539221691733">
+    <linkedNodeSystem href="Net.nodeallocation#_2d6ed765902d47dfa893b025cce66fac"/>
+  </attackers>
+  <blockchainSystem href="Net.blockchainsystem#_a9e37b6f541b4527ade7f985845f49f0"/>
+</attackmodel:AttackScenario>

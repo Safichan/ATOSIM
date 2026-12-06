@@ -44,7 +44,7 @@ public class MessageDispatcher {
             }
             case "TRX_INV", "TRX_GET_DATA", "TRX_MSG" -> {
             	if (_transactionPropagationStrategy != null) {
-            		_transactionPropagationStrategy.onP2PMessageReceived(message, sender);
+            		//_transactionPropagationStrategy.onP2PMessageReceived(message, sender);
                 }
             }
         }
@@ -67,7 +67,7 @@ public class MessageDispatcher {
             }
             case "TRX_INV", "TRX_GET_DATA", "TRX_MSG" -> {
             	if (_transactionPropagationStrategy != null) {
-            		_transactionPropagationStrategy.onP2PMessageDropped(message, recipient);
+            		//_transactionPropagationStrategy.onP2PMessageDropped(message, recipient);
                 }
             }
         }
@@ -94,18 +94,18 @@ public class MessageDispatcher {
 	}
 
 
-	/*public void setNetworkInterface(NodeP2PNetworkInterface networkInterface) {
+	public void setNetworkInterface(NodeP2PNetworkInterface networkInterface) {
 	    if (_networkInterface != null) removeCurrentNetworkInterface();
 	    setNewNetworkInterface(networkInterface);
-	}*/
+	}
 	
-	/*private void removeCurrentNetworkInterface() {
+	private void removeCurrentNetworkInterface() {
 	    _networkInterface.setOnMessageReceivedCallback(null);
 	    _networkInterface.setOnMessageDroppedCallback(null);
 	    _networkInterface = null;
-	}*/
+	}
 	
-	private void setNetworkInterface(NodeP2PNetworkInterface networkInterface) {
+	private void setNewNetworkInterface(NodeP2PNetworkInterface networkInterface) {
 	    _networkInterface = networkInterface;
 	    _networkInterface.setOnMessageReceivedCallback(
 	            (message, sender) -> this.onMessageReceived(message, sender));
