@@ -199,11 +199,15 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     		RecoveryTimeoutEvent recoveryTimeoutEvent = (RecoveryTimeoutEvent) event;
 			switch(recoveryTimeoutEvent.getTimeoutType()) {
     			case RecoveryTimeoutType.SYNC_RESPONSE -> {
+    				/*System.out.println("[SYNC RECOVERY TIMEOUT] Node: " + this.getId()
+    					    + " | Time: " +  getSimulationContext().getSystemClock().getCurrentTime());*/
     				_recoveryStrategy.handleSyncResponseTimeout(
     				        recoveryTimeoutEvent.getAttemptId()
     				);
     			}
     			case RecoveryTimeoutType.BLOCK_RESPONSE -> {
+    				/*System.out.println("[BLOCK RECOVERY TIMEOUT] Node: " + this.getId()
+    					    + " | Time: " +  getSimulationContext().getSystemClock().getCurrentTime());*/
     				_recoveryStrategy.handleBlockResponseTimeout(
     				        recoveryTimeoutEvent.getBlockHash(),
     				        recoveryTimeoutEvent.getAttemptId()
@@ -218,15 +222,23 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
         _miningProcess.stopMining();
         _miningProcess.setIsMiningEnabled(false);
         _currentMode = new CrashMode();
+        /*System.out.println("[CRASH] Node: " + this.getId()
+        	    + " | Time: " + getSimulationContext().getSystemClock().getCurrentTime()
+        	    + " | NormalMode -> CrashMode");*/
     }
     
     private void recover() {
     	_currentMode = new RecoveryMode(_recoveryStrategy, _behavior);
+    	/*System.out.println("[RECOVERY] Node: " + this.getId()
+	    + " | Time: " + getSimulationContext().getSystemClock().getCurrentTime()
+	    + " | CrashMode -> RecoveryMode");*/
     	_recoveryStrategy.startRecovery();
     }
     
     private void finishRecovery() {
     	if(!(_currentMode instanceof RecoveryMode)) return;
+    	/*System.out.println("[SYNC COMPLETED] Node: " + this.getId()
+    		    + " | Time: " + getSimulationContext().getSystemClock().getCurrentTime());*/
     	_currentMode = new NormalMode(_behavior);
     	_miningProcess.setIsMiningEnabled(true);
     	_miningProcess.restartMining();

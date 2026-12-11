@@ -8,5 +8,6 @@
 	"shannonEntropyK": "1.0",
 	"nakamotoCoefficientThreshold": "50.0",
 	"reliabilityObservationTimespan": "24.0",
-	"writeChainReorganizationsAsCsv": "false"
+	"writeChainReorganizationsAsCsv": "false",
+	"transactionGenerationMode": "deterministicFullBlock"
 }

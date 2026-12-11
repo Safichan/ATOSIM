@@ -217,6 +217,12 @@ public class ThreesimSimulationMonitor implements SimulationMonitor {
     }
 
     public ThreesimSimulationMonitorState getFinalState(long finalSystemTime) {
+    	System.out.println(
+    		    "Replication: " + _replicationId
+    		    + " | Termination time: " + finalSystemTime
+    		    + " | Block intervals: "
+    		    + (finalSystemTime / _simulationParameters.getBlockInterval())
+    		);
         return new ThreesimSimulationMonitorState(
                 _nodes.size(),
                 _nodes.stream().map(BlockchainSystemNode::getResourcePower).collect(Collectors.toList()),
