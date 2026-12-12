@@ -202,14 +202,14 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     		
     		RecoveryTimeoutEvent recoveryTimeoutEvent = (RecoveryTimeoutEvent) event;
 			switch(recoveryTimeoutEvent.getTimeoutType()) {
-    			case RecoveryTimeoutType.SYNC_RESPONSE -> {
+    			case SYNC_RESPONSE -> {
     				/*System.out.println("[SYNC RECOVERY TIMEOUT] Node: " + this.getId()
     					    + " | Time: " +  getSimulationContext().getSystemClock().getCurrentTime());*/
     				_recoveryStrategy.handleSyncResponseTimeout(
     				        recoveryTimeoutEvent.getAttemptId()
     				);
     			}
-    			case RecoveryTimeoutType.BLOCK_RESPONSE -> {
+    			case BLOCK_RESPONSE -> {
     				/*System.out.println("[BLOCK RECOVERY TIMEOUT] Node: " + this.getId()
     					    + " | Time: " +  getSimulationContext().getSystemClock().getCurrentTime());*/
     				_recoveryStrategy.handleBlockResponseTimeout(

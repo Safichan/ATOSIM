@@ -768,9 +768,6 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
             if (_lastEventTimestamp - _lastReorgTimestamp >= quiescenceWindow
                     && !attackerHoldsRoundOpen()
                     && countHonestOutcomeDisagreement() == 0) {
-            	
-            	// Old code was here
-            	
                 _quiescenceReached = true;
                 snapshotRoundDiagnostics();
                 return true;
