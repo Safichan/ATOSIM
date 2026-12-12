@@ -78,7 +78,8 @@ public class ATOSIMSimulationFactory implements Simulation {
         } catch (CoreException e) {
             throw new RuntimeException("Failed to build log output provider", e);
         }
-
+        
+        // Assign simulation an actual object (Monte Carlo or Single)
         if (simulationParameters instanceof MonteCarloSimulationParameters) {
             MonteCarloSimulationProgressMonitorAdapter progressMonitor =
                     new MonteCarloSimulationProgressMonitorAdapter(null);
@@ -108,7 +109,9 @@ public class ATOSIMSimulationFactory implements Simulation {
     public SimulationResult run() {
         return simulation.run();
     }
-
+    
+    
+    // Parse concrete configuration values
     private ThreesimSimulationParameters getThreesimSimulationParametersFromConfiguration(
             Map<String, String> configuration, AttackScenario attackScenario, boolean honestOnly) {
 
@@ -122,6 +125,7 @@ public class ATOSIMSimulationFactory implements Simulation {
                 Double.parseDouble(configuration.getOrDefault("reliabilityObservationTimespan", "24.0"));
         double blockInterval =
                 Double.parseDouble(configuration.getOrDefault("block_creation_interval", "600.0"));
+        long timeoutDuration = (long) 60000;
         int maxBlockSize =
                 Integer.parseInt(configuration.getOrDefault("max_block_size", "1000000"));
         double networkBandwidth =
@@ -138,7 +142,6 @@ public class ATOSIMSimulationFactory implements Simulation {
         // AK_v2 B.3: "honest" (campaign default, option (ii)) or "continue" (diagnostics only, option (i))
         PostResolutionAttackerBehaviour postResolutionAttackerBehaviour =
                 PostResolutionAttackerBehaviour.fromConfig(configuration.get("postResolutionAttackerBehaviour"));
-
         AttackType attackType;
         Set<String> attackerNodeIds;
         double attackerHashPower;
@@ -274,7 +277,8 @@ public class ATOSIMSimulationFactory implements Simulation {
                 networkBandwidth,
                 transactionGenerationMode,
                 staticValidationDelayEnabled,
-                postResolutionAttackerBehaviour
+                postResolutionAttackerBehaviour,
+                timeoutDuration
         );
     }
 
@@ -307,7 +311,8 @@ public class ATOSIMSimulationFactory implements Simulation {
 
     private ThreesimBlockchainSystemFactory createBlockchainSystemFactory(
             BlockchainSystem designBlockchainSystem) {
-
+    	
+    	// Decide which topology is used, null if nothing is specified
         var networkTopology =
                 designBlockchainSystem.getNetwork().getTopology();
 

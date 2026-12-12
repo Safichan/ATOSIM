@@ -6,6 +6,18 @@ import org.palladiosimulator.blockchainsystems.core.block.abstractions.BlockVali
 import org.palladiosimulator.blockchainsystems.core.common.BlockchainSimulationObject;
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.Event;
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.Taggable;
+import org.palladiosimulator.blockchainsystems.core.crashes.events.CrashEvent;
+import org.palladiosimulator.blockchainsystems.core.crashes.events.RecoveryEvent;
+import org.palladiosimulator.blockchainsystems.core.crashes.events.RecoveryTimeoutEvent;
+import org.palladiosimulator.blockchainsystems.core.crashes.events.RecoveryTimeoutType;
+import org.palladiosimulator.blockchainsystems.core.crashes.nodemodes.CrashMode;
+import org.palladiosimulator.blockchainsystems.core.crashes.nodemodes.NodeMode;
+import org.palladiosimulator.blockchainsystems.core.crashes.nodemodes.NormalMode;
+import org.palladiosimulator.blockchainsystems.core.crashes.nodemodes.RecoveryMode;
+import org.palladiosimulator.blockchainsystems.core.crashes.recovery.BlocksFirstRecovery;
+import org.palladiosimulator.blockchainsystems.core.crashes.recovery.MessageDispatcher;
+import org.palladiosimulator.blockchainsystems.core.crashes.recovery.RecoveryStrategy;
+import org.palladiosimulator.blockchainsystems.core.crashes.recovery.RecoveryTimeoutRequest;
 import org.palladiosimulator.blockchainsystems.core.geography.GeographicalRegion;
 import org.palladiosimulator.blockchainsystems.core.propagation.PropagationStrategy;
 import org.palladiosimulator.blockchainsystems.core.system.abstractions.Blockchain;
@@ -37,8 +49,13 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     private final BlockchainSystemNodeBehavior _behavior;
     private final GeographicalRegion _geographicalRegion;
     private final Set<String> _tags;
+    private final long _recoveryTimeoutDuration;
 
     private final BlockchainSystemNodeContext _context;
+    
+    private NodeMode _currentMode;
+    private RecoveryStrategy _recoveryStrategy;
+    private MessageDispatcher _messageDispatcher;
 
     public BlockchainSystemNode(
             String id,
@@ -56,7 +73,8 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
             BlockFactory blockFactory,
             BlockchainSystemNodeBehavior behavior,
             GeographicalRegion geographicalRegion,
-            Set<String> tags
+            Set<String> tags,
+            long recoveryTimeoutDuration
     ) {
         super(id, name);
         _blockPropagationStrategy = blockPropagationStrategy;
@@ -73,6 +91,7 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
         _behavior = behavior;
         _geographicalRegion = geographicalRegion;
         _tags = tags;
+        _recoveryTimeoutDuration = recoveryTimeoutDuration;
 
         _context = new BlockchainSystemNodeContextImpl(
                 id,
@@ -89,6 +108,8 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
                 _blockFactory,
                 _geographicalRegion
         );
+        
+        _currentMode = new NormalMode(_behavior);
     }
 
     @Override
@@ -98,17 +119,29 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
 
         _transactionPropagationStrategy.setNetworkInterface(_networkInterface);
         _transactionPropagationStrategy.setBlockchainSystemNodeContext(_context);
-        _transactionPropagationStrategy.setOnReceivedCallback(t -> _behavior.onTransactionReceived(t, _context));
+        _transactionPropagationStrategy.setOnReceivedCallback(t -> _currentMode.onTransactionReceived(t, _context));
         _transactionPropagationStrategy.initialize(getSimulationContext());
         _transactionPropagationStrategy.initializeLogger(this);
 
         _blockPropagationStrategy.setNetworkInterface(_networkInterface);
+        
+        _recoveryStrategy = new BlocksFirstRecovery(_networkInterface, _context, _blockPropagationStrategy);
+        _recoveryStrategy.setOnRecoveryCompletedCallback(() -> finishRecovery());
+        _recoveryStrategy.setOnRecoveryTimeoutRequestedCallback((request) -> scheduleRecoveryTimeout(request));
+        
+        _messageDispatcher = new MessageDispatcher(_networkInterface);
+        _messageDispatcher.setBlockPropagationStrategy(_blockPropagationStrategy);
+        _messageDispatcher.setRecoveryStrategy(_recoveryStrategy);
+        _messageDispatcher.setTransactionPropagationStrategy(_transactionPropagationStrategy);
+        _messageDispatcher.setCrashStateSupplier(() -> isCrashed());
+        _messageDispatcher.setRecoveryStateSupplier(() -> isRecovering());
+        
         _blockPropagationStrategy.setBlockchainSystemNodeContext(_context);
-        _blockPropagationStrategy.setOnReceivedCallback(b -> _behavior.onBlockReceived(b, _context));
+        _blockPropagationStrategy.setOnReceivedCallback(b -> _currentMode.onBlockReceived(b, _context));
         _blockPropagationStrategy.initialize(getSimulationContext());
         _blockPropagationStrategy.initializeLogger(this);
 
-        _blockValidator.setOnBlockValidatedCallback((block, isValid) -> _behavior.onBlockValidated(block, isValid, _context));
+        _blockValidator.setOnBlockValidatedCallback((block, isValid) -> _currentMode.onBlockValidated(block, isValid, _context));
         _blockValidator.initialize(getSimulationContext());
         _blockValidator.initializeLogger(this);
 
@@ -148,7 +181,94 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
 
     @Override
     public void dispatchEvent(Event event) {
+    	
+    	if (CrashEvent.EVENT_TYPE.equals(event.getEventType())) {
+    		if(!(_currentMode instanceof NormalMode)) return;
+    		
+            CrashEvent crashEvent = (CrashEvent) event;
+            crash();
+            
+            // Schedule the recovery event
+            long recoveryTime = crashEvent.getOccurrenceTime() + crashEvent.getCrashDuration();
+            RecoveryEvent recoveryEvent = new RecoveryEvent(recoveryTime, this);
+            getSimulationContext().getEventCoordinator().raiseEvent(recoveryEvent);
+            
+        } else if (RecoveryEvent.EVENT_TYPE.equals(event.getEventType())) {
+        	if(!(_currentMode instanceof CrashMode)) return;
+    		recover();
+    		
+    	} else if (RecoveryTimeoutEvent.EVENT_TYPE.equals(event.getEventType())) {
+    		if(!(_currentMode instanceof RecoveryMode)) return;
+    		
+    		RecoveryTimeoutEvent recoveryTimeoutEvent = (RecoveryTimeoutEvent) event;
+			switch(recoveryTimeoutEvent.getTimeoutType()) {
+    			case RecoveryTimeoutType.SYNC_RESPONSE -> {
+    				/*System.out.println("[SYNC RECOVERY TIMEOUT] Node: " + this.getId()
+    					    + " | Time: " +  getSimulationContext().getSystemClock().getCurrentTime());*/
+    				_recoveryStrategy.handleSyncResponseTimeout(
+    				        recoveryTimeoutEvent.getAttemptId()
+    				);
+    			}
+    			case RecoveryTimeoutType.BLOCK_RESPONSE -> {
+    				/*System.out.println("[BLOCK RECOVERY TIMEOUT] Node: " + this.getId()
+    					    + " | Time: " +  getSimulationContext().getSystemClock().getCurrentTime());*/
+    				_recoveryStrategy.handleBlockResponseTimeout(
+    				        recoveryTimeoutEvent.getBlockHash(),
+    				        recoveryTimeoutEvent.getAttemptId()
+    				);
+    			}
+			}
+    	}
     }
+    
+    
+    private void crash() {
+        _miningProcess.stopMining();
+        _miningProcess.setIsMiningEnabled(false);
+        _currentMode = new CrashMode();
+        /*System.out.println("[CRASH] Node: " + this.getId()
+        	    + " | Time: " + getSimulationContext().getSystemClock().getCurrentTime()
+        	    + " | NormalMode -> CrashMode");*/
+    }
+    
+    private void recover() {
+    	_currentMode = new RecoveryMode(_recoveryStrategy, _behavior);
+    	/*System.out.println("[RECOVERY] Node: " + this.getId()
+	    + " | Time: " + getSimulationContext().getSystemClock().getCurrentTime()
+	    + " | CrashMode -> RecoveryMode");*/
+    	_recoveryStrategy.startRecovery();
+    }
+    
+    private void finishRecovery() {
+    	if(!(_currentMode instanceof RecoveryMode)) return;
+    	/*System.out.println("[SYNC COMPLETED] Node: " + this.getId()
+    		    + " | Time: " + getSimulationContext().getSystemClock().getCurrentTime());*/
+    	_currentMode = new NormalMode(_behavior);
+    	_miningProcess.setIsMiningEnabled(true);
+    	_miningProcess.restartMining();
+    }
+    
+    private void scheduleRecoveryTimeout(RecoveryTimeoutRequest request) {
+    	long timeoutDuration = _recoveryTimeoutDuration;
+    	long currentTime = getSimulationContext().getSystemClock().getCurrentTime();
+    	RecoveryTimeoutEvent event = new RecoveryTimeoutEvent(
+                this,
+                currentTime + timeoutDuration,
+                request.getTimeoutType(),
+                request.getAttemptId(),
+                request.getBlockHash()
+        );
+    	getSimulationContext().getEventCoordinator().raiseEvent(event);
+    }
+    
+    public boolean isRecovering() {
+    	return _currentMode instanceof RecoveryMode;
+    }
+ 
+    public boolean isCrashed() {
+    	return _currentMode instanceof CrashMode;
+    }
+    
 
     @Override
     public boolean hasTag(String tag) {
@@ -169,4 +289,5 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     public MiningProcess getMiningProcess() { return _miningProcess; }
     /** The node's context, as handed to its behaviour (AK_v2 B.3: switching the attacker to honest mining). */
     public BlockchainSystemNodeContext getContext() { return _context; }
+
 }

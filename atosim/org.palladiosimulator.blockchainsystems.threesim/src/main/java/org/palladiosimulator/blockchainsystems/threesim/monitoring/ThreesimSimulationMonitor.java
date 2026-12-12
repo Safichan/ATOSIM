@@ -16,6 +16,7 @@ import org.palladiosimulator.blockchainsystems.core.common.abstractions.TraceEve
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.TraceEventLogOrigin;
 import org.palladiosimulator.blockchainsystems.core.eventcoordination.EventCoordinatorAware;
 import org.palladiosimulator.blockchainsystems.core.eventcoordination.EventCoordinatorImpl;
+import org.palladiosimulator.blockchainsystems.core.crashes.events.CrashPlan;
 import org.palladiosimulator.blockchainsystems.core.geography.GeographicalRegions;
 import org.palladiosimulator.blockchainsystems.core.mining.BlockMinedTraceEvent;
 import org.palladiosimulator.blockchainsystems.core.mining.MiningProcessImpl;
@@ -236,6 +237,12 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
     // one of the first few rounds", per DiagnosticPropagationDumpWriter's round-based sampling
     // window -- not used anywhere in decision logic, event handling, or timestamp computation.
     private final int _replicationId;
+    
+    private boolean _nodesWereUnavailable = false;
+    private long _allNodesOperationalSince = -1L;
+    
+    private CrashPlan _crashPlan;
+    
 
     // AC_fix_plan item 4: mined-block counters and the per-replication diagnostics, frozen once at
     // termination (snapshotRoundDiagnostics) so that nothing after the last processed time slice
@@ -269,9 +276,17 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
         _confirmedBlocks = new BlocksMap(majorityThreshold);
         _staleBlocks = new BlocksMap(majorityThreshold);
         _forkedBlocks = new BlocksMap(majorityThreshold);
+        
+        _crashPlan = blockchainSystem.getCrashPlan();
     }
 
     public ThreesimSimulationMonitorState getFinalState(long finalSystemTime) {
+    	System.out.println(
+    		    "Replication: " + _replicationId
+    		    + " | Termination time: " + finalSystemTime
+    		    + " | Block intervals: "
+    		    + (finalSystemTime / _simulationParameters.getBlockInterval())
+    		);
         return new ThreesimSimulationMonitorState(
                 _nodes.size(),
                 _nodes.stream().map(BlockchainSystemNode::getResourcePower).collect(Collectors.toList()),
@@ -386,9 +401,22 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
 
         } else if (ChainReorganizedTraceEvent.EVENT_TYPE.equals(event.getEventType())) {
             ChainReorganizedTraceEvent reorgEvent = (ChainReorganizedTraceEvent) event;
+
             _outcomeDirty = true;
-            _chainReorganizations.add(new ChainReorganizationOccurrence(logOrigin.getId(), reorgEvent, isAttackerCaused(reorgEvent)));
-            _lastReorgTimestamp = reorgEvent.getOccurrenceTime();
+
+			boolean duringRecovery = _nodes.stream()
+											.filter(node -> node.getId().equals(logOrigin.getId()))
+											.findFirst()
+											.map(BlockchainSystemNode::isRecovering)
+											.orElse(false);
+			
+			_chainReorganizations.add(new ChainReorganizationOccurrence(
+												logOrigin.getId(), 
+												reorgEvent, 
+												isAttackerCaused(reorgEvent), 
+												duringRecovery));
+			
+			if(!duringRecovery) _lastReorgTimestamp = reorgEvent.getOccurrenceTime();
             if (!isAttacker(logOrigin.getId())) _lastHonestReorgTimestamp = reorgEvent.getOccurrenceTime();
 
         } else if (AttackPhaseTransitionTraceEvent.EVENT_TYPE.equals(event.getEventType())) {
@@ -727,7 +755,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
         // the wait by advancing _lastReorgTimestamp, so this checks the gap since the MOST
         // RECENT one, not the first. Falls through to the existing maxAllowedBlockchainLength
         // check below as a backstop if quiescence is never reached.
-        //
+    	
         // End rule (AC_fix_plan item 2, decisions Q2/Q3): the quiet window alone is not enough --
         // the attacker must also not still hold a private branch that started at or before the
         // last reorganization (unpublished blocks, an open contest or a trailing deficit of that
@@ -740,6 +768,9 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
             if (_lastEventTimestamp - _lastReorgTimestamp >= quiescenceWindow
                     && !attackerHoldsRoundOpen()
                     && countHonestOutcomeDisagreement() == 0) {
+            	
+            	// Old code was here
+            	
                 _quiescenceReached = true;
                 snapshotRoundDiagnostics();
                 return true;
@@ -766,7 +797,6 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
                 return true;
             }
         }
-
         // Snapshot BEFORE the clear below, so that honestOutcomeDisagreementAtEnd still sees X in an
         // unresolved round. Every other snapshot field is unaffected by the order: the round is
         // UNRESOLVED either way (_quiescenceReached stays false), so the depth fields are null.
@@ -777,11 +807,13 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
             // treat identically to "no reorg ever occurred" (D_r=0, loss) per the simplified
             // termination rule, rather than reporting a still-contested, possibly-transient
             // result as final.
-            _chainReorganizations.clear();
+        	// Only non recovery reorgs are removed
+        	_chainReorganizations.removeIf(occurrence -> !occurrence.isDuringRecovery());
         }
 
         return maxExceeded;
     }
+ 
 
     // Colleague review item 6 (extended per the topology/forwarding/timing investigation):
     // records this node's first appearance of this block (any classification), and records a
@@ -1070,6 +1102,13 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
     private boolean isAttacker(String originId) {
         return originId != null && _simulationParameters.getAttackerNodeIds().contains(originId);
     }
+    
+    private List<ChainReorganizationOccurrence> getNonRecoveryChainReorganizations() {
+    	return _chainReorganizations
+    			.stream()
+    			.filter(occurrance -> !occurrance.isDuringRecovery())
+    			.toList();
+    }
 
     // Branch-lineage attribution: a reorg counts as attacker-caused when the winning branch's
     // earliest block past the common ancestor (i.e. where it first diverges from the shared
@@ -1208,7 +1247,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
     // natural (and only available) per-contest resolution instant.
     public List<Long> getForkDurations() {
         Map<String, ChainReorganizationOccurrence> earliestByTipHash = new LinkedHashMap<>();
-        for (ChainReorganizationOccurrence occurrence : _chainReorganizations) {
+        for (ChainReorganizationOccurrence occurrence : getNonRecoveryChainReorganizations()) {
             String tipHash = occurrence.getEvent().getNewCanonicalTip().getHash();
             ChainReorganizationOccurrence existing = earliestByTipHash.get(tipHash);
             if (existing == null
@@ -1304,7 +1343,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
             return Math.min(_cachedHolding, honest - _cachedHolding);
         }
         Map<String, Long> xHeights = new HashMap<>();
-        for (ChainReorganizationOccurrence occurrence : _chainReorganizations) {
+        for (ChainReorganizationOccurrence occurrence : getNonRecoveryChainReorganizations()) {
             for (ChainReorganizedTraceEvent.ChainBlock chainBlock : occurrence.getEvent().getReplacingChainBlocks()) {
                 if (isAttacker(chainBlock.getBlock().getOriginId())) {
                     xHeights.putIfAbsent(chainBlock.getBlock().getHash(), chainBlock.getHeight());

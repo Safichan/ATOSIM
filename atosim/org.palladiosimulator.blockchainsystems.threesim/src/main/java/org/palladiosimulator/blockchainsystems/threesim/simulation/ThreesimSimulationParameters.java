@@ -26,6 +26,7 @@ public class ThreesimSimulationParameters {
     private final TransactionGenerationMode transactionGenerationMode;
     private final boolean staticValidationDelayEnabled;
     private final PostResolutionAttackerBehaviour postResolutionAttackerBehaviour;
+    private final long recoveryTimeoutDuration;
 
     public ThreesimSimulationParameters(
             String configId,
@@ -47,13 +48,14 @@ public class ThreesimSimulationParameters {
             int maxBlockSize,
             double networkBandwidth,
             TransactionGenerationMode transactionGenerationMode,
-            boolean staticValidationDelayEnabled
+            boolean staticValidationDelayEnabled,
+            long recoveryTimeoutDuration
     ) {
         this(configId, failureThroughputThreshold, shannonEntropyK, nakamotoCoefficientThreshold,
                 reliabilityObservationTimespan, attackType, combinedAttackEnabled, secondaryAttackType, attackerNodeIds,
                 attackerHashPower, gamma, deltaA, deltaB, confirmationDepth, blockInterval, nodeDegree, maxBlockSize,
                 networkBandwidth, transactionGenerationMode, staticValidationDelayEnabled,
-                PostResolutionAttackerBehaviour.HONEST);
+                PostResolutionAttackerBehaviour.HONEST, recoveryTimeoutDuration);
     }
 
     public ThreesimSimulationParameters(
@@ -77,7 +79,8 @@ public class ThreesimSimulationParameters {
             double networkBandwidth,
             TransactionGenerationMode transactionGenerationMode,
             boolean staticValidationDelayEnabled,
-            PostResolutionAttackerBehaviour postResolutionAttackerBehaviour
+            PostResolutionAttackerBehaviour postResolutionAttackerBehaviour,
+            long recoveryTimeoutDuration
     ) {
         this.postResolutionAttackerBehaviour = postResolutionAttackerBehaviour != null
                 ? postResolutionAttackerBehaviour : PostResolutionAttackerBehaviour.HONEST;
@@ -102,6 +105,7 @@ public class ThreesimSimulationParameters {
         this.transactionGenerationMode =
                 transactionGenerationMode != null ? transactionGenerationMode : TransactionGenerationMode.MEMPOOL;
         this.staticValidationDelayEnabled = staticValidationDelayEnabled;
+        this.recoveryTimeoutDuration = recoveryTimeoutDuration;
     }
 
     public String getConfigId() { return configId; }
@@ -125,4 +129,5 @@ public class ThreesimSimulationParameters {
     public TransactionGenerationMode getTransactionGenerationMode() { return transactionGenerationMode; }
     public boolean isStaticValidationDelayEnabled() { return staticValidationDelayEnabled; }
     public PostResolutionAttackerBehaviour getPostResolutionAttackerBehaviour() { return postResolutionAttackerBehaviour; }
+    public long getRecoveryTimeoutDuration() { return recoveryTimeoutDuration; }
 }

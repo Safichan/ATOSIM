@@ -23,6 +23,25 @@ public class BlockPropagationStrategy extends GossipPropagationStrategy<Block> {
     private static final int GET_DATA_MESSAGE_BYTE_SIZE = 20;
 
     private final Set<String> _requestedBlockIds = new HashSet<>();
+    
+    
+    @Override
+    public void retryElement(String blockHash, P2PNetworkEndpoint syncPeer) {
+    	if (_context.getBlockchain().hasBlockWithHash(blockHash)) return;
+
+        _requestedBlockIds.add(blockHash);
+        Message message = createGetDataMessage(blockHash);
+        _networkInterface.send(message, syncPeer);
+    }
+    
+    @Override
+    public void requestElement(String blockHash, P2PNetworkEndpoint syncPeer) {
+    	if(!_requestedBlockIds.contains(blockHash) && !_context.getBlockchain().hasBlockWithHash(blockHash)) {
+    		_requestedBlockIds.add(blockHash);
+    		Message message = createGetDataMessage(blockHash);
+    		_networkInterface.send(message, syncPeer);
+    	}
+    }
 
     // Known-block set (AC_fix_plan item 1.2/1.3). A hash enters on first receipt of its body
     // (handleElementMessageReceived) and on local mining (markKnown, called from

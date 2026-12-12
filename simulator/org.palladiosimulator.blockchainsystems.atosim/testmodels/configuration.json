@@ -1,12 +1,13 @@
 {
 	"simulationType": "Monte-Carlo",
 	"maxAllowedBlockchainLength": "25",
-	"numberOfMonteCarloRounds": "200",
+	"numberOfMonteCarloRounds": "100",
 	"monteCarloParallelism": "8",
 	"blockchainSystemModelFilePath": "/Users/lanle/Documents/Working/Uni_Ulm/PhD/blockchain-sim-tse-2026/trilemma/org.palladiosimulator.blockchainsystems.trilemma/testmodels/threesim-net-base/Net.blockchainsystem",
 	"failureThroughputThreshold": "1.0",
 	"shannonEntropyK": "1.0",
 	"nakamotoCoefficientThreshold": "50.0",
 	"reliabilityObservationTimespan": "24.0",
-	"writeChainReorganizationsAsCsv": "false"
+	"writeChainReorganizationsAsCsv": "false",
+	"transactionGenerationMode": "deterministicFullBlock"
 }

@@ -43,6 +43,8 @@ public class MiningProcessImpl extends BlockchainNodeObject implements MiningPro
     private long _pendingInvariantViolations = 0;
     // Diagnostic mode: -Dthreesim.failFastInvariants=true turns a violation into an IllegalStateException.
     private static final boolean FAIL_FAST_INVARIANTS = Boolean.getBoolean("threesim.failFastInvariants");
+    
+    private boolean _isNotCrashed = true;
 
     public MiningProcessImpl(double meanBlockTime, RandomGenerator randomGenerator) {
         _poissonProcess = new PoissonProcess(1.0 / meanBlockTime, randomGenerator);
@@ -151,6 +153,8 @@ public class MiningProcessImpl extends BlockchainNodeObject implements MiningPro
 
     /** AK_v2 B.1: end a suspension and start mining again. */
     public void resume() {
+    	if(!_isNotCrashed) return;
+    	
         _suspended = false;
         startMining();
     }
@@ -160,6 +164,8 @@ public class MiningProcessImpl extends BlockchainNodeObject implements MiningPro
     @Override
     public void startMining() {
         if (_isMining || _suspended) return;
+    	if (!_isNotCrashed) return;
+
         scheduleNewBlockMinedEvent();
         _isMining = true;
         checkPendingInvariant("after start");
@@ -169,6 +175,8 @@ public class MiningProcessImpl extends BlockchainNodeObject implements MiningPro
     @Override
     public void restartMining() {
         if (_suspended) return;
+        
+    	if (!_isNotCrashed) return;
         if (!_isMining) {
             startMining();
             return;
@@ -224,5 +232,10 @@ public class MiningProcessImpl extends BlockchainNodeObject implements MiningPro
         if (!getTraceEventLogger().isEventTypeEnabled(BlockMiningStoppedTraceEvent.EVENT_TYPE)) return;
         getTraceEventLogger().logEvent(new BlockMiningStoppedTraceEvent(
                 getSimulationContext().getSystemClock().getCurrentTime()));
+    }
+    
+    @Override
+    public void setIsMiningEnabled(boolean isMiningEnabled) {
+    	_isNotCrashed = isMiningEnabled;
     }
 }
