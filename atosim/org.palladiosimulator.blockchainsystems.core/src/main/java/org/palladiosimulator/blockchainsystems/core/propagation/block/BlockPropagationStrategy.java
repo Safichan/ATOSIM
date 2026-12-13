@@ -24,7 +24,10 @@ public class BlockPropagationStrategy extends GossipPropagationStrategy<Block> {
 
     private final Set<String> _requestedBlockIds = new HashSet<>();
     
-    
+    public void forgetBlock(String blockHash) {
+        _knownBlocks.remove(blockHash);
+    }
+
     @Override
     public void retryElement(String blockHash, P2PNetworkEndpoint syncPeer) {
     	if (_context.getBlockchain().hasBlockWithHash(blockHash)) return;

@@ -9,7 +9,6 @@ import org.palladiosimulator.blockchainsystems.core.common.abstractions.Taggable
 import org.palladiosimulator.blockchainsystems.core.crashes.events.CrashEvent;
 import org.palladiosimulator.blockchainsystems.core.crashes.events.RecoveryEvent;
 import org.palladiosimulator.blockchainsystems.core.crashes.events.RecoveryTimeoutEvent;
-import org.palladiosimulator.blockchainsystems.core.crashes.events.RecoveryTimeoutType;
 import org.palladiosimulator.blockchainsystems.core.crashes.nodemodes.CrashMode;
 import org.palladiosimulator.blockchainsystems.core.crashes.nodemodes.NodeMode;
 import org.palladiosimulator.blockchainsystems.core.crashes.nodemodes.NormalMode;

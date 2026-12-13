@@ -475,6 +475,26 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
     private boolean shouldTerminateV2() {
         // B.1 freeze-and-drain: mining is stopped and the round waits until no block is in transmission
         // or validation; then the outcome is judged again. It ends only if the drain changed nothing.
+    	
+    	if (capReachedV2()) return true;
+    	
+    	boolean allNodesOperational = _nodes.stream()
+    	        .noneMatch(node -> node.isRecovering() || node.isCrashed());
+    	
+    	if (!allNodesOperational) {
+            _nodesWereUnavailable = true;
+            _allNodesOperationalSince = -1L;
+        } else if (_nodesWereUnavailable && _allNodesOperationalSince < 0) {
+            _allNodesOperationalSince = _lastEventTimestamp;
+        }
+    	
+    	// Abort the drain if a node becomes unavailable.
+    	if (_draining && !allNodesOperational) {
+    	    _draining = false;
+    	    _drainDurationMs += _lastEventTimestamp - _drainStartTime;
+    	    resumeMining();
+    	}
+
         if (_draining) {
             if (_eventCoordinator.hasPendingBlockWork()) {
                 return capReachedV2();
@@ -503,9 +523,14 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
                 && _simulationParameters.getPostResolutionAttackerBehaviour() == PostResolutionAttackerBehaviour.HONEST) {
             switchAttackerToHonest(now);
         }
-        if (outcome != null) {
+        if (outcome != null && allNodesOperational) {
             long quietWindow = (long) (0.5 * _simulationParameters.getBlockInterval());
             long quietFrom = Math.max(_outcomeHeldSince, _lastHonestReorgTimestamp);
+            
+            if (_allNodesOperationalSince >= 0) {
+                quietFrom = Math.max(quietFrom, _allNodesOperationalSince);
+            }
+            
             if (now - quietFrom >= quietWindow && !withheldBlocksHoldRound()) {
                 if (_eventCoordinator == null || !_eventCoordinator.hasPendingBlockWork()) return finishV2(outcome);
                 startDrain(outcome);
@@ -747,7 +772,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
         return outcome;
     }
 
-    // v1 end rule (decisions Q2/Q3), unchanged; used for the attack types without an attempt record.
+ // v1 end rule (decisions Q2/Q3), unchanged; used for the attack types without an attempt record.
     private boolean legacyShouldTerminate() {
         // Quiescence-wait termination: a reorg no longer ends the round on its own -- it must
         // first go quiet (no further reorg, from any node) for 0.5 x block_creation_interval of
@@ -755,7 +780,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
         // the wait by advancing _lastReorgTimestamp, so this checks the gap since the MOST
         // RECENT one, not the first. Falls through to the existing maxAllowedBlockchainLength
         // check below as a backstop if quiescence is never reached.
-    	
+        //
         // End rule (AC_fix_plan item 2, decisions Q2/Q3): the quiet window alone is not enough --
         // the attacker must also not still hold a private branch that started at or before the
         // last reorganization (unpublished blocks, an open contest or a trailing deficit of that
@@ -794,6 +819,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
                 return true;
             }
         }
+
         // Snapshot BEFORE the clear below, so that honestOutcomeDisagreementAtEnd still sees X in an
         // unresolved round. Every other snapshot field is unaffected by the order: the round is
         // UNRESOLVED either way (_quiescenceReached stays false), so the depth fields are null.
@@ -804,8 +830,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
             // treat identically to "no reorg ever occurred" (D_r=0, loss) per the simplified
             // termination rule, rather than reporting a still-contested, possibly-transient
             // result as final.
-        	// Only non recovery reorgs are removed
-        	_chainReorganizations.removeIf(occurrence -> !occurrence.isDuringRecovery());
+            _chainReorganizations.clear();
         }
 
         return maxExceeded;
