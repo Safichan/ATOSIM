@@ -14,9 +14,9 @@ import org.palladiosimulator.blockchainsystems.core.blockchain.BlockTypeChangedT
 import org.palladiosimulator.blockchainsystems.core.blockchain.ChainReorganizedTraceEvent;
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.TraceEvent;
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.TraceEventLogOrigin;
+import org.palladiosimulator.blockchainsystems.core.crashes.events.CrashPlan;
 import org.palladiosimulator.blockchainsystems.core.eventcoordination.EventCoordinatorAware;
 import org.palladiosimulator.blockchainsystems.core.eventcoordination.EventCoordinatorImpl;
-import org.palladiosimulator.blockchainsystems.core.crashes.events.CrashPlan;
 import org.palladiosimulator.blockchainsystems.core.geography.GeographicalRegions;
 import org.palladiosimulator.blockchainsystems.core.mining.BlockMinedTraceEvent;
 import org.palladiosimulator.blockchainsystems.core.mining.MiningProcessImpl;
@@ -281,12 +281,6 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
     }
 
     public ThreesimSimulationMonitorState getFinalState(long finalSystemTime) {
-    	System.out.println(
-    		    "Replication: " + _replicationId
-    		    + " | Termination time: " + finalSystemTime
-    		    + " | Block intervals: "
-    		    + (finalSystemTime / _simulationParameters.getBlockInterval())
-    		);
         return new ThreesimSimulationMonitorState(
                 _nodes.size(),
                 _nodes.stream().map(BlockchainSystemNode::getResourcePower).collect(Collectors.toList()),
