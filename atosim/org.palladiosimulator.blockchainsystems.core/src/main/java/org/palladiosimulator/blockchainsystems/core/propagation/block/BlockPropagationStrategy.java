@@ -25,34 +25,7 @@ public class BlockPropagationStrategy extends GossipPropagationStrategy<Block> {
     private final Set<String> _requestedBlockIds = new HashSet<>();
     
     public void forgetBlock(String blockHash) {
-
-        boolean knownBefore = _knownBlocks.containsKey(blockHash);
-
-        boolean inBlockchain =
-            _context.getBlockchain().hasBlockWithHash(blockHash);
-
-        boolean inOrphanPool =
-            _context.getOrphanBlockPool().hasBlockWithHash(blockHash);
-
         _knownBlocks.remove(blockHash);
-        _testForgottenBlocks.add(blockHash);
-
-        boolean knownAfter = _knownBlocks.containsKey(blockHash);
-
-        System.out.println("TC-20ab: Known block removal"
-            + " | Node: " + _context.getId()
-            + " | Block: " + blockHash
-            + " | Known before: " + knownBefore
-            + " | Known after: " + knownAfter
-            + " | In blockchain: " + inBlockchain
-            + " | In orphan pool: " + inOrphanPool
-            + " | Pending propagation request: "
-            + _requestedBlockIds.contains(blockHash));
-
-        if (knownAfter) {
-            throw new IllegalStateException(
-                "TC-20b FAILED: Block still in knownBlocks");
-        }
     }
 
     @Override
@@ -61,38 +34,16 @@ public class BlockPropagationStrategy extends GossipPropagationStrategy<Block> {
 
         _requestedBlockIds.add(blockHash);
         Message message = createGetDataMessage(blockHash);
-        if (_testForgottenBlocks.contains(blockHash)) {
-        	System.out.println("TC-20c: Recovery block retry sent"
-            	    + " | Node: " + _context.getId()
-            	    + " | Block: " + blockHash
-            	    + " | Known block: "
-            	    + _knownBlocks.containsKey(blockHash));
-        }
-        
         _networkInterface.send(message, syncPeer);
     }
     
     @Override
-    public void requestElement(String blockHash,
-            P2PNetworkEndpoint syncPeer) {
-
-        if (!_requestedBlockIds.contains(blockHash)
-                && !_context.getBlockchain().hasBlockWithHash(blockHash)) {
-
-            _requestedBlockIds.add(blockHash);
-
-            Message message = createGetDataMessage(blockHash);
-            
-            if (_testForgottenBlocks.contains(blockHash)) {
-            	System.out.println("TC-20c: Recovery block request sent"
-                        + " | Node: " + _context.getId()
-                        + " | Block: " + blockHash
-                        + " | Known block: "
-                        + _knownBlocks.containsKey(blockHash));
-            }
-
-            _networkInterface.send(message, syncPeer);
-        }
+    public void requestElement(String blockHash, P2PNetworkEndpoint syncPeer) {
+    	if(!_requestedBlockIds.contains(blockHash) && !_context.getBlockchain().hasBlockWithHash(blockHash)) {
+    		_requestedBlockIds.add(blockHash);
+    		Message message = createGetDataMessage(blockHash);
+    		_networkInterface.send(message, syncPeer);
+    	}
     }
 
     // Known-block set (AC_fix_plan item 1.2/1.3). A hash enters on first receipt of its body
@@ -181,8 +132,6 @@ public class BlockPropagationStrategy extends GossipPropagationStrategy<Block> {
             logBlockSent(block, senderNetworkEndpoint);
         }
     }
-    
-    private final Set<String> _testForgottenBlocks = new HashSet<>();
 
     @Override
     protected void handleElementMessageReceived(Message message, P2PNetworkEndpoint senderNetworkEndpoint) {
@@ -200,12 +149,6 @@ public class BlockPropagationStrategy extends GossipPropagationStrategy<Block> {
         if (_knownBlocks.containsKey(block.getHash())) {
             _duplicateBodiesDroppedKnownSetOnly++;
             return;
-        }
-        
-        if (_testForgottenBlocks.contains(block.getHash())) {
-            System.out.println("TC-20d: Forgotten block passed duplicate checks"
-                + " | Node: " + _context.getId()
-                + " | Block: " + block.getHash());
         }
         _knownBlocks.put(block.getHash(), block);
 
