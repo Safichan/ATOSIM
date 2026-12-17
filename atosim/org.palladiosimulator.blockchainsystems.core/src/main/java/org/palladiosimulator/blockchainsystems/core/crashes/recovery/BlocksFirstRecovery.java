@@ -138,11 +138,6 @@ public class BlocksFirstRecovery implements RecoveryStrategy {
 				.map(Block::getHash)
 				.toList();
 	    
-	    /*System.out.println("[SYNC REQUEST] Peer: "
-	    	    + _networkInterface.getEndpointId()
-	    	    + " | Requesting node: " + sender
-	    	    + " | Missing blocks: " + missingBlockHashes.size());*/
-	    
 	    Message responseMessage = createSyncResponseMessage(missingBlockHashes, recoveryGeneration);
 	    
 	    _networkInterface.send(responseMessage, sender);
@@ -200,8 +195,6 @@ public class BlocksFirstRecovery implements RecoveryStrategy {
 	    // the recovery is ended directly
 	    // Double check if all blocks are already known before requesting a new batch
 	    if (missingBlockHashes.isEmpty() && checkSyncRoundCompleted()) {
-	    	/*System.out.println("[SYNC COMPLETED - EMPTY RESPONSE] Node: "
-	    	        + _networkInterface.getEndpointId());*/
 	    	onRecoveryCompletedCallback.run();
 	    } else if (checkSyncRoundCompleted()) {
 	    	boolean allBlocksAlreadyKnown = missingBlockHashes.stream()
@@ -209,8 +202,6 @@ public class BlocksFirstRecovery implements RecoveryStrategy {
 	    	            _context.getBlockchain().hasBlockWithHash(hash)
 	    	        );
     	    if (allBlocksAlreadyKnown) {
-    	    	/*System.out.println("[SYNC COMPLETED - BLOCKS ALREADY KNOWN] Node: "
-    	                + _networkInterface.getEndpointId());*/
     	        onRecoveryCompletedCallback.run();
     	    } else {
     	        requestNextSyncBatch();

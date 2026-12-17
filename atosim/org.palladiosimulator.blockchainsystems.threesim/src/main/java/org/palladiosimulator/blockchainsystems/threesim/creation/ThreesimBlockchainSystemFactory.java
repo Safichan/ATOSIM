@@ -172,21 +172,6 @@ public abstract class ThreesimBlockchainSystemFactory {
                 int randomIndex = randomGenerator.nextInt(listOfHonestNodeIds.size());
                 crashingNodes.add(listOfHonestNodeIds.remove(randomIndex));
             }
-            
-            /*System.out.println("\n========== CRASH PLAN ==========");
-            System.out.println("Crash fraction: " + nodeFraction);
-            System.out.println("Selected crashing nodes: " + crashingNodes.size());
-            System.out.println("Expected crashing nodes: " + numberOfCrashingNodes);
-            System.out.println("Crash start: " + crashStart + " ms");
-            System.out.println("Crash duration: " + crashDuration + " ms");
-            System.out.println("Recovery start: " + (crashStart + crashDuration) + " ms");
-
-            System.out.println("Crashed attacker included: " +
-                crashingNodes.stream().anyMatch(runtimeAttackerNodeIds::contains));
-
-            System.out.println("Selected node IDs: " + crashingNodes);
-            System.out.println("================================\n");*/
-            
             return new CrashPlan(crashingNodes, crashStart, crashDuration);
         } else {
         	return null;
