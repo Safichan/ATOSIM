@@ -151,7 +151,7 @@ public abstract class ThreesimBlockchainSystemFactory {
     	if (crashSpec != null && crashSpec.isCrashEnabled()) {
         	double nodeFraction = crashSpec.getUnavailableNodeFraction();
             long crashDuration = (long) (crashSpec.getCrashDuration() * params.getBlockInterval());
-            long crashStart = (long) (params.getBlockInterval() * crashSpec.getCrashStartAfterBlockIntervals());
+            long crashDelay = (long) (params.getBlockInterval() * crashSpec.getCrashDelayInBlockIntervals());
             
             List<String> listOfHonestNodeIds = networkCreationResult.getCreatedNetwork().getNodes()
             		.stream()
@@ -172,7 +172,7 @@ public abstract class ThreesimBlockchainSystemFactory {
                 int randomIndex = randomGenerator.nextInt(listOfHonestNodeIds.size());
                 crashingNodes.add(listOfHonestNodeIds.remove(randomIndex));
             }
-            return new CrashPlan(crashingNodes, crashStart, crashDuration);
+            return new CrashPlan(crashingNodes, crashDelay, crashDuration);
         } else {
         	return null;
         }

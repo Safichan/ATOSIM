@@ -1,5 +1,6 @@
 package org.palladiosimulator.blockchainsystems.core.system;
 
+import org.palladiosimulator.blockchainsystems.core.behavior.SelfishMiningNodeBehavior;
 import org.palladiosimulator.blockchainsystems.core.common.BlockchainSimulationObject;
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.Event;
 import org.palladiosimulator.blockchainsystems.core.crashes.events.CrashEvent;
@@ -36,6 +37,7 @@ public class BlockchainSystem extends BlockchainSimulationObject {
     private final RandomGenerator _recipientSelectionGenerator;
     
     private final CrashPlan _crashPlan;
+    private boolean _crashTriggered = false;
 
     public BlockchainSystem(
             String id,
@@ -63,24 +65,34 @@ public class BlockchainSystem extends BlockchainSimulationObject {
         _network.initialize(getSimulationContext());
 
         for (BlockchainSystemNode node : _nodes) {
+        	if (node.getBehavior() instanceof SelfishMiningNodeBehavior behavior) {
+                behavior.setOnBlockWithheldCallback(this::triggerCrash);
+            }
             node.initialize(getSimulationContext());
             _transactionSubmissionProcess.addOnTransactionSubmittedCallbackSubscriber(node);
-        }
-        
-        if(_crashPlan != null) {
-        	Set<String> crashingNodeIds = _crashPlan.getCrashingNodeIds();
-        	for (BlockchainSystemNode node : _nodes) {
-                if (crashingNodeIds.contains(node.getId())) {
-                    CrashEvent crashEvent = 
-                    		new CrashEvent(node, _crashPlan.getCrashStart(), _crashPlan.getCrashDuration());
-                    getSimulationContext().getEventCoordinator().raiseEvent(crashEvent);
-                }
-            }
         }
 
         _transactionSubmissionProcess.setOnSelectRecipientNodeIdCallback(this::selectRecipientNodeId);
         _transactionSubmissionProcess.initialize(getSimulationContext());
         _transactionSubmissionProcess.startTransactionSubmissionProcess();
+    }
+    
+    public void triggerCrash(long currentTime) {
+    	if (_crashPlan == null || _crashTriggered) {
+            return;
+        }
+    	
+    	_crashTriggered = true;
+    	long crashStart = currentTime + _crashPlan.getCrashDelay();
+    	
+    	Set<String> crashingNodeIds = _crashPlan.getCrashingNodeIds();
+    	for (BlockchainSystemNode node : _nodes) {
+            if (crashingNodeIds.contains(node.getId())) {
+                CrashEvent crashEvent = 
+                		new CrashEvent(node, crashStart, _crashPlan.getCrashDuration());
+                getSimulationContext().getEventCoordinator().raiseEvent(crashEvent);
+            }
+        }
     }
 
     @Override

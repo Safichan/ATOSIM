@@ -4,5 +4,5 @@
   <Specification id="_6b08cc8093a3404982f000eb2d80c42e" MeanBlockTime="540923.0" NumOfRequiredSecurityConfirmations="2" MaxBlockSize="1000000" BlockReward="6000.0"/>
   <TransactionsSpecification href="Net.transactions#_SHzpAH4EEfCoDKfwb7jA1A"/>
   <GeographicalRegionsSpecification href="Net.geographicalregions#_ujveIH4EEfCoDKfwb7jA1A"/>
-  <CrashSpecification crashEnabled="true" crashDuration="1.0" unavailableNodeFraction="0.3" crashStartAfterBlockIntervals="5"/>
+  <CrashSpecification crashEnabled="true" crashDuration="1.0" unavailableNodeFraction="0.3" crashDelayInBlockIntervals="1.0"/>
 </blockchainsystem:BlockchainSystem>

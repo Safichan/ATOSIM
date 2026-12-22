@@ -376,7 +376,7 @@ public class BlockchainsystemPackageImpl extends EPackageImpl implements Blockch
 	 * @generated
 	 */
 	@Override
-	public EAttribute getCrashSpecification_CrashStartAfterBlockIntervals() {
+	public EAttribute getCrashSpecification_CrashDelayInBlockIntervals() {
 		return (EAttribute) crashSpecificationEClass.getEStructuralFeatures().get(3);
 	}
 
@@ -428,7 +428,7 @@ public class BlockchainsystemPackageImpl extends EPackageImpl implements Blockch
 		createEAttribute(crashSpecificationEClass, CRASH_SPECIFICATION__CRASH_ENABLED);
 		createEAttribute(crashSpecificationEClass, CRASH_SPECIFICATION__CRASH_DURATION);
 		createEAttribute(crashSpecificationEClass, CRASH_SPECIFICATION__UNAVAILABLE_NODE_FRACTION);
-		createEAttribute(crashSpecificationEClass, CRASH_SPECIFICATION__CRASH_START_AFTER_BLOCK_INTERVALS);
+		createEAttribute(crashSpecificationEClass, CRASH_SPECIFICATION__CRASH_DELAY_IN_BLOCK_INTERVALS);
 	}
 
 	/**
@@ -520,8 +520,8 @@ public class BlockchainsystemPackageImpl extends EPackageImpl implements Blockch
 		initEAttribute(getCrashSpecification_UnavailableNodeFraction(), ecorePackage.getEDouble(),
 				"unavailableNodeFraction", null, 0, 1, CrashSpecification.class, !IS_TRANSIENT, !IS_VOLATILE,
 				IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getCrashSpecification_CrashStartAfterBlockIntervals(), ecorePackage.getEInt(),
-				"crashStartAfterBlockIntervals", null, 0, 1, CrashSpecification.class, !IS_TRANSIENT, !IS_VOLATILE,
+		initEAttribute(getCrashSpecification_CrashDelayInBlockIntervals(), ecorePackage.getEDouble(),
+				"crashDelayInBlockIntervals", "0.0", 0, 1, CrashSpecification.class, !IS_TRANSIENT, !IS_VOLATILE,
 				IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		// Create resource

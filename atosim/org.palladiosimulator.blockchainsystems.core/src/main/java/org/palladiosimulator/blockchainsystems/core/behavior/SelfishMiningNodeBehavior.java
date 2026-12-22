@@ -9,6 +9,7 @@ import org.palladiosimulator.blockchainsystems.core.system.abstractions.Blockcha
 import org.palladiosimulator.blockchainsystems.core.system.abstractions.BlockchainSystemNodeContext;
 import org.palladiosimulator.blockchainsystems.core.transaction.abstractions.Transaction;
 
+import java.util.function.LongConsumer;
 import java.util.random.RandomGenerator;
 
 /**
@@ -40,6 +41,8 @@ public class SelfishMiningNodeBehavior extends BlockchainNodeObject
 
     private final HonestBlockchainSystemNodeBehavior honest = new HonestBlockchainSystemNodeBehavior();
     private RandomGenerator _blockHashGenerator;
+    
+    private LongConsumer _onBlockWithheldCallback;
 
     @Override
     public void setBlockHashGenerator(RandomGenerator generator) {
@@ -152,6 +155,16 @@ public class SelfishMiningNodeBehavior extends BlockchainNodeObject
                 publishAllHiddenBlocks(context);
                 clearTieStateOnly();
             }
+            
+            // Notify crash trigger when attacker withholds a block
+            if (_onBlockWithheldCallback != null && state.getUnpublishedSuffix().contains(block)) {
+                _onBlockWithheldCallback.accept(
+                    getSimulationContext()
+                        .getSystemClock()
+                        .getCurrentTime()
+                );
+            }
+            
         } finally {
             AttackForkState.logPhaseTransitionIfChanged(getSimulationContext(), getTraceEventLogger(), state, phaseBefore);
         }
@@ -324,5 +337,9 @@ public class SelfishMiningNodeBehavior extends BlockchainNodeObject
     @Override
     public void dispatchEvent(Event event) {
         // no-op
+    }
+    
+    public void setOnBlockWithheldCallback(LongConsumer callback) {
+        _onBlockWithheldCallback = callback;
     }
 }

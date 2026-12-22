@@ -49,7 +49,7 @@ from pathlib import Path
 
 ATTACK_STRATEGY = "selfish"
 
-CRASH_START_AFTER_BLOCK_INTERVALS = 5
+CRASH_DELAY_IN_BLOCK_INTERVALS = 1.0
 
 BASE_FILES = (
     "Net.blockchainsystem",
@@ -114,7 +114,7 @@ def patch_crash_specification(
         f'crashEnabled="{crash_enabled}" '
         f'crashDuration="{crash_duration_intervals}" '
         f'unavailableNodeFraction="{unavailable_node_fraction}" '
-        f'crashStartAfterBlockIntervals="{CRASH_START_AFTER_BLOCK_INTERVALS}"/>'
+        f'crashDelayInBlockIntervals="{CRASH_DELAY_IN_BLOCK_INTERVALS}"/>'
     )
 
     pattern = re.compile(r"<CrashSpecification\b[^>]*/>")

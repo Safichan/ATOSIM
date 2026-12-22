@@ -16,7 +16,7 @@ import org.eclipse.emf.ecore.EObject;
  *   <li>{@link org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.CrashSpecification#isCrashEnabled <em>Crash Enabled</em>}</li>
  *   <li>{@link org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.CrashSpecification#getCrashDuration <em>Crash Duration</em>}</li>
  *   <li>{@link org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.CrashSpecification#getUnavailableNodeFraction <em>Unavailable Node Fraction</em>}</li>
- *   <li>{@link org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.CrashSpecification#getCrashStartAfterBlockIntervals <em>Crash Start After Block Intervals</em>}</li>
+ *   <li>{@link org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.CrashSpecification#getCrashDelayInBlockIntervals <em>Crash Delay In Block Intervals</em>}</li>
  * </ul>
  *
  * @see org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.BlockchainsystemPackage#getCrashSpecification()
@@ -91,25 +91,26 @@ public interface CrashSpecification extends EObject {
 	void setUnavailableNodeFraction(double value);
 
 	/**
-	 * Returns the value of the '<em><b>Crash Start After Block Intervals</b></em>' attribute.
+	 * Returns the value of the '<em><b>Crash Delay In Block Intervals</b></em>' attribute.
+	 * The default value is <code>"0.0"</code>.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the value of the '<em>Crash Start After Block Intervals</em>' attribute.
-	 * @see #setCrashStartAfterBlockIntervals(int)
-	 * @see org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.BlockchainsystemPackage#getCrashSpecification_CrashStartAfterBlockIntervals()
-	 * @model
+	 * @return the value of the '<em>Crash Delay In Block Intervals</em>' attribute.
+	 * @see #setCrashDelayInBlockIntervals(double)
+	 * @see org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.BlockchainsystemPackage#getCrashSpecification_CrashDelayInBlockIntervals()
+	 * @model default="0.0"
 	 * @generated
 	 */
-	int getCrashStartAfterBlockIntervals();
+	double getCrashDelayInBlockIntervals();
 
 	/**
-	 * Sets the value of the '{@link org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.CrashSpecification#getCrashStartAfterBlockIntervals <em>Crash Start After Block Intervals</em>}' attribute.
+	 * Sets the value of the '{@link org.palladiosimulator.blockchainsystems.bscm.blockchainsystem.CrashSpecification#getCrashDelayInBlockIntervals <em>Crash Delay In Block Intervals</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Crash Start After Block Intervals</em>' attribute.
-	 * @see #getCrashStartAfterBlockIntervals()
+	 * @param value the new value of the '<em>Crash Delay In Block Intervals</em>' attribute.
+	 * @see #getCrashDelayInBlockIntervals()
 	 * @generated
 	 */
-	void setCrashStartAfterBlockIntervals(int value);
+	void setCrashDelayInBlockIntervals(double value);
 
 } // CrashSpecification

@@ -5,12 +5,12 @@ import java.util.Set;
 public class CrashPlan {
 	
 	private final Set<String> crashingNodeIds;
-    private final long crashStart;
+    private final long crashDelay;
     private final long crashDuration;
 
-    public CrashPlan(Set<String> crashingNodeIds, long crashTime, long crashDuration) {
+    public CrashPlan(Set<String> crashingNodeIds, long crashDelay, long crashDuration) {
         this.crashingNodeIds = Set.copyOf(crashingNodeIds);
-        this.crashStart = crashTime;
+        this.crashDelay = crashDelay;
         this.crashDuration = crashDuration;
     }
 
@@ -18,8 +18,8 @@ public class CrashPlan {
         return crashingNodeIds;
     }
 
-    public long getCrashStart() {
-        return crashStart;
+    public long getCrashDelay() {
+        return crashDelay;
     }
 
     public long getCrashDuration() {
