@@ -61,6 +61,10 @@ package org.palladiosimulator.blockchainsystems.threesim.simulation.results;
  * @param measuredAttemptWithheldAtResolution withheld blocks of the measured attempt at the moments the outcome
  *                                       became resolved, counted from the mined-block registry (blocks of the open
  *                                       measured attempt no node has appended); must always be 0
+ * @param crashEnabled					 Signalizes if the system has a crash event
+ * @param crashTime						 is -1 when no crash happened
+ * @param crashBeforeAttackResolution	 true, when crash happened during the attack episode
+ * 										 false, when no crash happened during the episode
  */
 public record ReplicationDiagnostics(
         long attackerBlocksMined,
@@ -98,5 +102,8 @@ public record ReplicationDiagnostics(
         long miningPendingInvariantViolationsNetwork,
         long miningPendingInvariantViolationsAttacker,
         long droppedWithheldAtSwitch,
-        long measuredAttemptWithheldAtResolution) {
+        long measuredAttemptWithheldAtResolution,
+        boolean crashEnabled,
+        long crashTime,
+        boolean crashBeforeAttackResolution) {
 }

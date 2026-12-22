@@ -37,6 +37,8 @@ public class BlockchainSystem extends BlockchainSimulationObject {
     private final RandomGenerator _recipientSelectionGenerator;
     
     private final CrashPlan _crashPlan;
+    
+    // Is set only once to true
     private boolean _crashTriggered = false;
 
     public BlockchainSystem(
@@ -77,14 +79,14 @@ public class BlockchainSystem extends BlockchainSimulationObject {
         _transactionSubmissionProcess.startTransactionSubmissionProcess();
     }
     
+    // This method schedules the crash when the selfish miner first withholds a block
+    // Nothing happens when no crash is not enabled 
     public void triggerCrash(long currentTime) {
     	if (_crashPlan == null || _crashTriggered) {
             return;
         }
-    	
     	_crashTriggered = true;
     	long crashStart = currentTime + _crashPlan.getCrashDelay();
-    	
     	Set<String> crashingNodeIds = _crashPlan.getCrashingNodeIds();
     	for (BlockchainSystemNode node : _nodes) {
             if (crashingNodeIds.contains(node.getId())) {
@@ -116,8 +118,5 @@ public class BlockchainSystem extends BlockchainSimulationObject {
     public LinkedHashSet<BlockchainSystemNode> getNodes() { return _nodes; }
     public TransactionSubmissionProcess getTransactionSubmissionProcess() { return _transactionSubmissionProcess; }
     public double getBlockReward() { return _blockReward; }
-
-	public CrashPlan getCrashPlan() {
-		return _crashPlan;
-	}
+	public CrashPlan getCrashPlan() { return _crashPlan; }
 }

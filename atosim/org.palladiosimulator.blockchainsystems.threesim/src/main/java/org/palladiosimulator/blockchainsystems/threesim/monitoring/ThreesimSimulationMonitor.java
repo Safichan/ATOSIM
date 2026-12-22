@@ -14,7 +14,6 @@ import org.palladiosimulator.blockchainsystems.core.blockchain.BlockTypeChangedT
 import org.palladiosimulator.blockchainsystems.core.blockchain.ChainReorganizedTraceEvent;
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.TraceEvent;
 import org.palladiosimulator.blockchainsystems.core.common.abstractions.TraceEventLogOrigin;
-import org.palladiosimulator.blockchainsystems.core.crashes.events.CrashPlan;
 import org.palladiosimulator.blockchainsystems.core.eventcoordination.EventCoordinatorAware;
 import org.palladiosimulator.blockchainsystems.core.eventcoordination.EventCoordinatorImpl;
 import org.palladiosimulator.blockchainsystems.core.geography.GeographicalRegions;
@@ -240,8 +239,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
     
     private boolean _nodesWereUnavailable = false;
     private long _allNodesOperationalSince = -1L;
-    
-    private CrashPlan _crashPlan;
+    private BlockchainSystem _blockchainSystem;
     
 
     // AC_fix_plan item 4: mined-block counters and the per-replication diagnostics, frozen once at
@@ -264,6 +262,7 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
 
     @Override
     public void initialize(BlockchainSystem blockchainSystem) {
+    	_blockchainSystem = blockchainSystem;
         _nodes = blockchainSystem.getNodes();
         _geographicalRegions = blockchainSystem.getGeographicalRegions();
         _blockReward = blockchainSystem.getBlockReward();
@@ -277,7 +276,6 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
         _staleBlocks = new BlocksMap(majorityThreshold);
         _forkedBlocks = new BlocksMap(majorityThreshold);
         
-        _crashPlan = blockchainSystem.getCrashPlan();
     }
 
     public ThreesimSimulationMonitorState getFinalState(long finalSystemTime) {
@@ -1043,6 +1041,9 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
         DisplacedDepths displaced = computeDisplacedDepths();
         ChainReorganizationOccurrence decisive = getDecisiveAttackerReorg();
         AttackAttempt measured = isV2AttackType() ? getMeasuredAttempt() : null;
+        
+        boolean crashEnabled = _blockchainSystem.getCrashPlan() != null;
+        
         _replicationDiagnostics = new ReplicationDiagnostics(
                 _attackerBlocksMined,
                 _totalBlocksMined,
@@ -1066,7 +1067,10 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
                 pendingViolationsNetwork,
                 pendingViolationsAttacker,
                 _droppedWithheldAtSwitch,
-                _measuredAttemptWithheldAtResolution);
+                _measuredAttemptWithheldAtResolution,
+                crashEnabled,
+                getCrashTime(),
+                crashBeforeAttackResolution());
     }
 
     /** The frozen diagnostics; built on demand if the round ended without shouldTerminate() (event queue empty). */
@@ -1124,6 +1128,25 @@ public class ThreesimSimulationMonitor implements SimulationMonitor, EventCoordi
     			.stream()
     			.filter(occurrance -> !occurrance.isDuringRecovery())
     			.toList();
+    }
+    
+    private boolean crashBeforeAttackResolution() {
+        long actualCrashTime = getCrashTime();
+
+        if (actualCrashTime == -1L) return false;
+
+        if (_resolutionTime == Long.MIN_VALUE) return true;
+        
+        return actualCrashTime < _resolutionTime;
+    }
+    
+    // Get the exact time of the crash
+    private long getCrashTime() {
+        return _nodes.stream()
+            .mapToLong(node -> node.getCrashTime())
+            .filter(time -> time >= 0L)
+            .min()
+            .orElse(-1L);
     }
 
     // Branch-lineage attribution: a reorg counts as attacker-caused when the winning branch's

@@ -156,7 +156,7 @@ public class SelfishMiningNodeBehavior extends BlockchainNodeObject
                 clearTieStateOnly();
             }
             
-            // Notify crash trigger when attacker withholds a block
+            // Notify crash trigger in BlockchainSystem when attacker withholds a block
             if (_onBlockWithheldCallback != null && state.getUnpublishedSuffix().contains(block)) {
                 _onBlockWithheldCallback.accept(
                     getSimulationContext()

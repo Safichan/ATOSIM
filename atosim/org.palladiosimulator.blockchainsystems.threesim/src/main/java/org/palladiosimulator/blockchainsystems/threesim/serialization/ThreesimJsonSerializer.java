@@ -270,6 +270,9 @@ public class ThreesimJsonSerializer {
           .append(", \"miningPendingInvariantViolationsAttacker\": ").append(d.miningPendingInvariantViolationsAttacker())
           .append(", \"droppedWithheldAtSwitch\": ").append(d.droppedWithheldAtSwitch())
           .append(", \"measuredAttemptWithheldAtResolution\": ").append(d.measuredAttemptWithheldAtResolution())
+          .append(", \"crashEnabled\": ").append(d.crashEnabled())
+          .append(", \"crashTime\": ").append(d.crashTime())
+          .append(", \"crashBeforeAttackResolution\": ").append(d.crashBeforeAttackResolution())
           .append("}");
     }
 

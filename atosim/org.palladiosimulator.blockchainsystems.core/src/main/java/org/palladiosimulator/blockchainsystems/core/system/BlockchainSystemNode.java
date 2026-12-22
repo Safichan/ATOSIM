@@ -55,6 +55,7 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     private NodeMode _currentMode;
     private RecoveryStrategy _recoveryStrategy;
     private MessageDispatcher _messageDispatcher;
+    private long _crashTime = -1L;
 
     public BlockchainSystemNode(
             String id,
@@ -216,11 +217,11 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     	}
     }
     
-    
     private void crash() {
         _miningProcess.stopMining();
         _miningProcess.setIsMiningEnabled(false);
         _currentMode = new CrashMode();
+        _crashTime = getSimulationContext().getSystemClock().getCurrentTime();
     }
     
     private void recover() {
@@ -255,7 +256,6 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     public boolean isCrashed() {
     	return _currentMode instanceof CrashMode;
     }
-    
 
     @Override
     public boolean hasTag(String tag) {
@@ -276,5 +276,6 @@ public class BlockchainSystemNode extends BlockchainSimulationObject implements 
     public MiningProcess getMiningProcess() { return _miningProcess; }
     /** The node's context, as handed to its behaviour (AK_v2 B.3: switching the attacker to honest mining). */
     public BlockchainSystemNodeContext getContext() { return _context; }
+    public long getCrashTime() { return _crashTime; }
 
 }
