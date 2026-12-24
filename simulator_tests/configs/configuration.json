@@ -1,6 +1,6 @@
 {
     "simulationType": "Monte-Carlo",
-    "maxAllowedBlockchainLength": "25",
+    "maxAllowedBlockchainLength": "200",
     "numberOfMonteCarloRounds": "200",
     "monteCarloParallelism": "8",
     "failureThroughputThreshold": "1.0",
