@@ -8,7 +8,7 @@ from pathlib import Path
 # 1. Experimental setup
 # -----------------------------
 
-N_BASE_SAMPLES = 10
+N_BASE_SAMPLES = 400
 N_CANDIDATE_SEEDS = 1000
 VALIDATOR_COUNT = 101
 MAX_BLOCK_SIZE = 1_000_000
@@ -19,7 +19,7 @@ MAX_BLOCK_SIZE = 1_000_000
 # -----------------------------
 
 base_param_ranges = {
-    "node_degree":             (1, 8),
+    "node_degree":             (2, 8),
     "block_creation_interval": (60_000, 1_200_000),
     "bandwidth":               (5.0, 125.0),
     "attacker_hash_power":     (0.10, 0.30),

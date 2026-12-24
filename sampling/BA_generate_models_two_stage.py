@@ -49,7 +49,7 @@ from pathlib import Path
 
 ATTACK_STRATEGY = "selfish"
 
-CRASH_DELAY_IN_BLOCK_INTERVALS = 1.0
+CRASH_DELAY_IN_BLOCK_INTERVALS = 0.0
 
 BASE_FILES = (
     "Net.blockchainsystem",
