@@ -7,7 +7,7 @@ from sklearn.metrics import r2_score
 
 from data_loading import load_data, calculate_delta_asr
 
-from constants import RANDOM_SEED, NUMBER_OF_REPLICATIONS, FEATURES
+from constants import RANDOM_SEED, NUMBER_OF_REPLICATIONS, FEATURES, CACHE_FILE
 
 def evaluate_random_forest(df):
     X = df[FEATURES]
@@ -71,12 +71,11 @@ def calculate_r2_ceiling(df):
 
 
 def main():
-    df = load_data()
+    df = load_data(CACHE_FILE)
     df = calculate_delta_asr(df)
     
     evaluate_random_forest(df)
     calculate_r2_ceiling(df)
-
 
 
 if __name__ == "__main__":

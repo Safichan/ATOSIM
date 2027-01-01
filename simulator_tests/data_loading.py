@@ -1,12 +1,14 @@
 import pandas as pd
 
-from constants import RUN_CONFIG_CSV, CACHE_FILE, RESULTS_DIR
+from constants import RUN_CONFIG_CSV, RESULTS_DIR
 
-def load_data():
-    if CACHE_FILE.exists():
+from pathlib import Path
+
+def load_data(file):
+    if Path(file).exists():
         print("Loading cached results...")
     
-        df = pd.read_pickle(CACHE_FILE)
+        df = pd.read_pickle(file)
 
     else:
         print("Loading simulation results...")
@@ -14,7 +16,7 @@ def load_data():
         results = load_results(RESULTS_DIR)
         df = create_dataframe(results, RUN_CONFIG_CSV)
     
-        df.to_pickle(CACHE_FILE)
+        df.to_pickle(file)
     
         print("Results cached.")
         
@@ -82,3 +84,9 @@ def calculate_delta_asr(df):
     df["delta_asr"] = df["asr"] - df["baseline_asr"]
 
     return df
+
+def main():
+    load_data("cached_results.pkl")
+
+if __name__ == "__main__":
+    main()
